@@ -1,6 +1,6 @@
 # ✨ Neotask v3.1.0
 
-> **The best Persian-first productivity app** — Luxurious neon dark theme • 100% offline • Full bilingual (Persian + English)
+> **v3.1.0 — The Best Release** — Luxurious neon dark theme • 100% offline • Full bilingual (Persian + English) • Exact Focus Mode screenshot match
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Stars](https://img.shields.io/github/stars/alieftekhari5040-del/todolist?style=social)](https://github.com/alieftekhari5040-del/todolist/stargazers)
