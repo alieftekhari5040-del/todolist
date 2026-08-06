@@ -1,13 +1,18 @@
 # ✨ Neotask v3.1.0
 
-> **Smart task & habit manager** with a luxurious neon dark theme — 100% client-side, offline-first, and beautifully localized for Persian (Farsi).
+> **The best Persian-first productivity app** — Luxurious neon dark theme • 100% offline • Full bilingual (Persian + English)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Stars](https://img.shields.io/github/stars/alieftekhari5040-del/todolist?style=social)](https://github.com/alieftekhari5040-del/todolist/stargazers)
-[![JavaScript](https://img.shields.io/badge/JavaScript-ESM-blue)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![JavaScript](https://img.shields.io/badge/JavaScript-Pure%20ESM-blue)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![Responsive](https://img.shields.io/badge/Responsive-Yes-success)](https://github.com/alieftekhari5040-del/todolist)
 [![Offline](https://img.shields.io/badge/Offline-First-22c55e)](https://github.com/alieftekhari5040-del/todolist)
+[![Focus Mode](https://img.shields.io/badge/Focus%20Mode-Exact%20Match-ff3b5c)](https://github.com/alieftekhari5040-del/todolist)
 [![Made with ❤️](https://img.shields.io/badge/Made%20with-❤️-red)](https://github.com/alieftekhari5040-del/todolist)
+
+**Neotask** is a premium, zero-dependency, fully offline task & habit manager with a stunning neon dark theme.  
+The **entire user interface** is professionally localized in **Persian (Farsi)** with perfect RTL support. Complete English documentation is included.  
+This is the **best and final release (v3.1.0)** — featuring the exact Focus Mode design from the reference screenshot.
 
 **Neotask** is a free, no-backend, fully offline productivity app built for modern users who want a premium experience. It features a stunning neon aesthetic, powerful task management, intelligent habit tracking with real calendars, and complete data privacy.
 
@@ -226,7 +231,7 @@ If Neotask helps you be more productive, please consider:
 
 **Built with 💜 for the Persian community — and the world.**
 
-> v3.1.0 • Clean • Professional • Production-ready
+> **v3.1.0** — Best Release • Full Bilingual • Exact Focus Mode • Real Screenshots • Production Ready
 
 ---
 
