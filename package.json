@@ -1,0 +1,49 @@
+{
+  "name": "neotask",
+  "version": "3.1.0",
+  "description": "Neotask — Smart task & habit manager | Luxurious neon dark theme • Fully offline • Persian-first (Farsi) with English docs",
+  "private": true,
+  "type": "module",
+  "homepage": "https://github.com/alieftekhari5040-del/todolist",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alieftekhari5040-del/todolist.git"
+  },
+  "bugs": {
+    "url": "https://github.com/alieftekhari5040-del/todolist/issues"
+  },
+  "author": "alieftekhari5040-del",
+  "license": "MIT",
+  "keywords": [
+    "todo",
+    "task-manager",
+    "habit-tracker",
+    "persian",
+    "farsi",
+    "neon",
+    "dark-theme",
+    "offline",
+    "client-side",
+    "productivity",
+    "pomodoro-alternative",
+    "rtl",
+    "persian-calendar"
+  ],
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node server/server.js",
+    "test": "node --test test/",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write \"**/*.{js,html,css,md,json}\"",
+    "format:check": "prettier --check \"**/*.{js,html,css,md,json}\""
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.8.0",
+    "prettier": "^3.9.6"
+  }
+}

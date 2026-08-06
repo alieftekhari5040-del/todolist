@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Primary Meta Tags -->
+  <title>Neotask • Smart Task &amp; Habit Manager | نئوتسک</title>
+  <meta name="title" content="Neotask — Beautiful Task &amp; Habit Manager">
+  <meta name="description" content="Premium offline task &amp; habit tracker with luxurious neon dark theme. Fully Persian (Farsi) RTL + English docs. Streaks, subtasks, calendars &amp; backups.">
+  <meta name="keywords" content="todo, task manager, habit tracker, persian, farsi, neon, dark theme, offline, productivity, rtl, persian calendar, neotask">
+  <meta name="theme-color" content="#0a0118">
+  <meta name="author" content="Neotask">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://github.com/alieftekhari5040-del/todolist">
+  <meta property="og:title" content="Neotask — Smart Task & Habit Manager">
+  <meta property="og:description" content="Premium offline-first productivity app with stunning neon theme. Persian RTL + full English support.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/alieftekhari5040-del/todolist/main/assets/favicon.svg">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://github.com/alieftekhari5040-del/todolist">
+  <meta property="twitter:title" content="Neotask | Task & Habit Manager">
+  <meta property="twitter:description" content="Luxurious neon task &amp; habit tracker — fully offline, Persian-first.">
+  <meta property="twitter:image" content="https://raw.githubusercontent.com/alieftekhari5040-del/todolist/main/assets/favicon.svg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/favicon.svg">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== پس‌زمینه نئونی ===== -->
+  <div class="bg-effects" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <div class="app-container">
+
+    <!-- ===== هدر ===== -->
+    <header class="app-header">
+      <div class="logo">
+        <div class="logo-icon">✦</div>
+        <div class="logo-text">
+          <h1>نئوتسک</h1>
+          <span class="logo-sub">مدیریت هوشمند کارها</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="today-date" id="todayDate">—</span>
+        <button class="icon-btn" id="btnBackup" title="دانلود نسخه پشتیبان (JSON)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        </button>
+        <button class="icon-btn" id="btnImport" title="بازیابی از فایل JSON">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 8l5-5 5 5M12 3v12"/></svg>
+        </button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
+      </div>
+    </header>
+
+    <!-- ===== نویگیشن اصلی ===== -->
+    <nav class="main-nav" aria-label="بخش‌های اصلی">
+      <button class="nav-tab active" data-view="tasks" role="tab" aria-selected="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        <span>تسک‌ها</span>
+        <span class="nav-badge" id="tasksBadge">۰</span>
+      </button>
+      <button class="nav-tab" data-view="habits" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        <span>عادت‌ها</span>
+        <span class="nav-badge" id="habitsBadge">۰</span>
+      </button>
+    </nav>
+
+    <!-- ===== چیدمان اصلی ===== -->
+    <div class="main-layout">
+
+      <!-- ===== سایدبار ===== -->
+      <aside class="sidebar" aria-label="دسته‌بندی‌ها و فیلترها">
+
+        <!-- سایدبار تسک‌ها -->
+        <div class="sidebar-panel" id="sidebarTasks">
+          <div class="sidebar-section">
+            <div class="sidebar-title-row">
+              <h3>دسته‌بندی‌ها</h3>
+              <button class="add-category-btn" id="addCategoryBtn" title="ایجاد دسته جدید">＋</button>
+            </div>
+            <ul class="category-list" id="categoryList"></ul>
+          </div>
+
+          <div class="sidebar-section">
+            <h3>فیلتر سریع</h3>
+            <ul class="quick-filters" id="quickFilters"></ul>
+          </div>
+
+          <div class="sidebar-section">
+            <button class="focus-btn" id="focusModeBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5z"/></svg>
+              <span>حالت فوکوس</span>
+            </button>
+            <p class="focus-hint">فقط تسک‌های مهم و فوری را نشان بده</p>
+          </div>
+        </div>
+
+        <!-- سایدبار عادت‌ها -->
+        <div class="sidebar-panel" id="sidebarHabits" hidden>
+          <div class="sidebar-section">
+            <div class="sidebar-title-row">
+              <h3>فیلترهای عادت</h3>
+              <button class="add-category-btn" id="addHabitBtn" title="افزودن عادت جدید">＋</button>
+            </div>
+            <div class="habit-filter-tabs" role="tablist">
+              <button class="habit-filter-tab active" data-habit-filter="all" role="tab">همه</button>
+              <button class="habit-filter-tab" data-habit-filter="active" role="tab">فعال</button>
+              <button class="habit-filter-tab" data-habit-filter="archived" role="tab">بایگانی</button>
+            </div>
+            <div class="habit-category-filter">
+              <label for="habitCategoryFilter" class="sr-only">فیلتر دسته</label>
+              <select id="habitCategoryFilter">
+                <option value="">همه دسته‌ها</option>
+              </select>
+            </div>
+            <div class="habit-sort-wrap">
+              <label for="habitSortSelect" class="sr-only">مرتب‌سازی</label>
+              <select id="habitSortSelect">
+                <option value="streak">بیشترین استریک</option>
+                <option value="rate">نرخ انجام</option>
+                <option value="title">نام (الفبا)</option>
+                <option value="created">جدیدترین</option>
+              </select>
+            </div>
+            <div class="habit-view-mode">
+              <label>نمایش:</label>
+              <div class="view-mode-btns" role="radiogroup">
+                <button class="view-mode-btn active" data-view-mode="today" role="radio" aria-checked="true">امروز</button>
+                <button class="view-mode-btn" data-view-mode="week" role="radio" aria-checked="false">هفته</button>
+                <button class="view-mode-btn" data-view-mode="month" role="radio" aria-checked="false">ماه</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ===== محتوای تسک‌ها ===== -->
+      <main class="content" id="tasksContent">
+
+        <!-- نوار ابزار -->
+        <div class="toolbar">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="searchInput" placeholder="جستجوی تسک‌ها... ( / )" autocomplete="off">
+            <kbd class="shortcut-hint">/</kbd>
+          </div>
+          <div class="filter-tabs" id="filterTabs" role="tablist"></div>
+          <div class="sort-wrap">
+            <label for="sortSelect" class="sr-only">مرتب‌سازی</label>
+            <select id="sortSelect">
+              <option value="created">جدیدترین</option>
+              <option value="due">نزدیک‌ترین سررسید</option>
+              <option value="priority">اولویت</option>
+              <option value="title">نام (الفبا)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- فرم افزودن سریع -->
+        <form class="quick-add" id="quickAddForm">
+          <input type="text" id="quickAddInput" placeholder="یک تسک جدید اضافه کنید... ( N )" autocomplete="off" maxlength="200">
+          <button type="submit" class="quick-add-btn" title="افزودن تسک">＋</button>
+        </form>
+
+        <!-- لیست تسک‌ها -->
+        <section class="task-section" aria-label="لیست تسک‌ها">
+          <div class="task-section-header">
+            <h2 id="sectionTitle">همه تسک‌ها</h2>
+            <span class="task-count-badge" id="taskCountBadge">۰</span>
+          </div>
+          <ul class="task-list" id="taskList" aria-label="تسک‌ها"></ul>
+          <div class="empty-state" id="emptyState" hidden>
+            <div class="empty-illustration">🗒️</div>
+            <h3 id="emptyTitle">هنوز تسکی ندارید!</h3>
+            <p id="emptyDesc">از باکس بالا اولین تسک خود را اضافه کنید 🚀</p>
+          </div>
+        </section>
+
+        <!-- نوار پیشرفت پایین -->
+        <div class="bottom-progress">
+          <div class="bottom-progress-label">
+            <span>پیشرفت امروز</span>
+            <span id="bottomProgressText">۰٪</span>
+          </div>
+          <div class="bottom-progress-track">
+            <div class="bottom-progress-bar" id="bottomProgressBar"></div>
+          </div>
+        </div>
+      </main>
+
+      <!-- ===== محتوای عادت‌ها ===== -->
+      <main class="content" id="habitsContent" hidden>
+
+        <!-- هدر عادت‌ها -->
+        <div class="habits-header">
+          <div class="habits-today-info">
+            <h2 id="habitsSectionTitle">عادت‌های امروز</h2>
+            <div class="habits-stats-mini" id="habitsStatsMini"></div>
+          </div>
+          <div class="habits-header-actions">
+            <div class="habit-search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input type="text" id="habitSearchInput" placeholder="جستجوی عادت‌ها..." autocomplete="off">
+            </div>
+          </div>
+        </div>
+
+        <!-- آمار عادت‌ها -->
+        <section class="habit-stats-row" aria-label="آمار عادت‌ها">
+          <div class="habit-stat-card">
+            <span class="habit-stat-value" id="habitTotalStat">۰</span>
+            <span class="habit-stat-label">کل عادت‌ها</span>
+          </div>
+          <div class="habit-stat-card highlight">
+            <span class="habit-stat-value" id="habitStreakStat">۰</span>
+            <span class="habit-stat-label">استریک فعلی</span>
+          </div>
+          <div class="habit-stat-card">
+            <span class="habit-stat-value" id="habitRateStat">۰٪</span>
+            <span class="habit-stat-label">نرخ انجام</span>
+          </div>
+          <div class="habit-stat-card">
+            <span class="habit-stat-value" id="habitBestStreakStat">۰</span>
+            <span class="habit-stat-label">بهترین استریک</span>
+          </div>
+        </section>
+
+        <!-- تقویم هفته -->
+        <div class="habit-week-calendar" id="habitWeekCalendar" hidden></div>
+
+        <!-- لیست عادت‌ها -->
+        <section class="habit-section" aria-label="لیست عادت‌ها">
+          <ul class="habit-list" id="habitList" aria-label="عادت‌ها"></ul>
+          <div class="empty-state" id="habitEmptyState" hidden>
+            <div class="empty-illustration">🎯</div>
+            <h3 id="habitEmptyTitle">هنوز عادتی ندارید!</h3>
+            <p id="habitEmptyDesc">اولین عادت خود را اضافه کنید تا روزانه پیشرفت کنید 🌱</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ===== فوتر ===== -->
+    <footer class="app-footer">
+      <span>ساخته شده با 💜 — نئوتسک</span>
+      <span class="footer-shortcuts">
+        <kbd>N</kbd> تسک جدید <kbd>/</kbd> جستجو <kbd>Esc</kbd> بستن
+      </span>
+    </footer>
+  </div>
+
+  <!-- ===== مودال تسک ===== -->
+  <div class="modal-overlay" id="taskModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle">تسک جدید</h3>
+        <button class="modal-close" id="modalClose" aria-label="بستن">✕</button>
+      </div>
+      <form id="taskForm" novalidate>
+        <input type="hidden" id="taskId">
+        <div class="form-group">
+          <label for="taskTitle">عنوان تسک *</label>
+          <input type="text" id="taskTitle" placeholder="مثلاً: خرید هفتگی" required maxlength="200">
+        </div>
+        <div class="form-group">
+          <label for="taskNotes">توضیحات</label>
+          <textarea id="taskNotes" rows="2" placeholder="جزئیات بیشتر درباره این تسک..." maxlength="1000"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="taskPriority">اولویت</label>
+            <select id="taskPriority">
+              <option value="low">🟢 پایین</option>
+              <option value="medium" selected>🟡 متوسط</option>
+              <option value="high">🔴 بالا</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="taskCategory">دسته‌بندی</label>
+            <select id="taskCategory"></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="taskDueDate">تاریخ سررسید</label>
+            <input type="date" id="taskDueDate">
+          </div>
+          <div class="form-group">
+            <label for="taskDueTime">ساعت</label>
+            <input type="time" id="taskDueTime">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="taskRepeat">تکرار</label>
+            <select id="taskRepeat">
+              <option value="none">ندارد</option>
+              <option value="daily">روزانه</option>
+              <option value="weekly">هفتگی</option>
+            </select>
+          </div>
+          <div class="form-group" id="subtaskField">
+            <label>زیرتسک‌ها (Enter بزنید)</label>
+            <div class="subtask-inputs" id="subtaskInputs"></div>
+            <input type="text" id="subtaskNewInput" placeholder="مثلاً: تماس با مشتری" maxlength="200">
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="modalCancel">انصراف</button>
+          <button type="submit" class="btn btn-primary" id="modalSubmit">ذخیره تسک</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== مودال عادت ===== -->
+  <div class="modal-overlay" id="habitModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="habitModalTitle">
+      <div class="modal-header">
+        <h3 id="habitModalTitle">عادت جدید</h3>
+        <button class="modal-close" id="habitModalClose" aria-label="بستن">✕</button>
+      </div>
+      <form id="habitForm" novalidate>
+        <input type="hidden" id="habitId">
+        <div class="form-group">
+          <label for="habitTitle">عنوان عادت *</label>
+          <input type="text" id="habitTitle" placeholder="مثلاً: خواندن ۲۰ صفحه کتاب" required maxlength="200">
+        </div>
+        <div class="form-group">
+          <label for="habitNotes">توضیحات</label>
+          <textarea id="habitNotes" rows="2" placeholder="جزئیات بیشتر درباره این عادت..." maxlength="1000"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="habitIcon">آیکون</label>
+            <div class="icon-picker" id="habitIconPicker"></div>
+            <input type="hidden" id="habitIcon" value="🎯">
+          </div>
+          <div class="form-group">
+            <label for="habitColor">رنگ</label>
+            <div class="color-picker" id="habitColorPicker"></div>
+            <input type="hidden" id="habitColor" value="#a855f7">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="habitCategory">دسته‌بندی</label>
+            <select id="habitCategory"></select>
+          </div>
+          <div class="form-group">
+            <label for="habitTargetCount">تکرار روزانه</label>
+            <input type="number" id="habitTargetCount" min="1" max="100" value="1">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>روزهای تکرار</label>
+          <div class="habit-repeat-options">
+            <div class="repeat-presets" role="radiogroup" aria-label="پیش‌فرض‌های تکرار">
+              <button type="button" class="repeat-preset-btn active" data-repeat-type="daily" role="radio" aria-checked="true">هر روز</button>
+              <button type="button" class="repeat-preset-btn" data-repeat-type="weekdays" role="radio" aria-checked="false">شنبه-چهارشنبه</button>
+              <button type="button" class="repeat-preset-btn" data-repeat-type="weekends" role="radio" aria-checked="false">پنجشنبه-جمعه</button>
+              <button type="button" class="repeat-preset-btn" data-repeat-type="custom" role="radio" aria-checked="false">سفارشی</button>
+            </div>
+            <div class="week-days-picker" id="weekDaysPicker" role="group" aria-label="انتخاب روزهای هفته"></div>
+            <input type="hidden" id="habitRepeatType" value="daily">
+            <input type="hidden" id="habitRepeatDays" value="[0,1,2,3,4,5,6]">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="habitReminderTime">یادآوری</label>
+            <input type="time" id="habitReminderTime">
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="habitModalCancel">انصراف</button>
+          <button type="submit" class="btn btn-primary" id="habitModalSubmit">ذخیره عادت</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== کانتینر اعلان‌ها (Toast) ===== -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- ===== FOCUS MODE VIEW (Exact match to screenshot - red accent) ===== -->
+  <div id="focusView" class="focus-view" hidden>
+    <!-- Sidebar -->
+    <aside class="focus-sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">Neotask</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="#" class="nav-item"><span class="icon">📊</span> داشبورد</a>
+        <a href="#" class="nav-item"><span class="icon">📁</span> پروژه‌ها</a>
+        <a href="#" class="nav-item"><span class="icon">☰</span> همه کارها <span class="badge">24</span></a>
+        <a href="#" class="nav-item"><span class="icon">📂</span> پروژه‌ها</a>
+        <a href="#" class="nav-item"><span class="icon">📅</span> تقویم</a>
+
+        <a href="#" class="nav-item active focus-nav">
+          <span class="icon">🎯</span> Focus Mode
+        </a>
+
+        <a href="#" class="nav-item"><span class="icon">🔔</span> یادآوری‌ها <span class="badge">6</span></a>
+        <a href="#" class="nav-item"><span class="icon">📈</span> تحلیل عملکرد</a>
+        <a href="#" class="nav-item"><span class="icon">⚙️</span> تنظیمات</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user">
+          <div class="avatar">M</div>
+          <div class="user-info">
+            <div class="name">محمد امینی</div>
+            <div class="plan">نسخه پریمیوم</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="focus-main">
+      <div class="focus-header">
+        <div class="focus-title">
+          <span class="focus-icon">🎯</span>
+          <h1>Focus Mode</h1>
+        </div>
+        <p class="focus-subtitle">تنها مهم‌ترین کارهای شما نمایش داده می‌شوند</p>
+      </div>
+
+      <!-- Focus Banner -->
+      <div class="focus-banner">
+        <div class="banner-content">
+          <div>
+            <strong>شما در حالت تمرکز هستید</strong>
+            <p>تمام اعلان‌ها و حواس‌پرتی‌ها غیرفعال شده‌اند. فقط روی کارهای مهم تمرکز کنید.</p>
+          </div>
+          <div class="banner-glow">✨</div>
+        </div>
+      </div>
+
+      <!-- Important Tasks -->
+      <div class="tasks-section">
+        <div class="tasks-header">
+          <h2>کارهای مهم <span class="count">۵</span></h2>
+          <button id="exitFocusBtn" class="exit-focus-btn">خروج از فوکوس</button>
+        </div>
+
+        <div class="task-list" id="focusTaskList">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Main entry point (modular) -->
+  <script src="app.js" type="module"></script>
+</body>
+</html>

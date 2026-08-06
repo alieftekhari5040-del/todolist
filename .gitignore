@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build / dist
+dist/
+build/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# IDE
+.idea/
+.vscode/
+*.code-workspace
+
+# Local storage / temp
+*.log
+*.tmp
+
+# The original zip and extraction folder (we don't want to commit these)
+todo\ v3\ final.zip
+extracted/
