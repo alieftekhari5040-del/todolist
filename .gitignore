@@ -1,0 +1,24 @@
+# وابستگی‌ها
+node_modules/
+
+# خروجی‌ها و بیلد
+dist/
+build/
+out/
+*.zip
+*.tgz
+
+# لاگ‌ها
+*.log
+npm-debug.log*
+
+# سیستم‌عامل و ادیتور
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# محیط
+.env
+.env.local
