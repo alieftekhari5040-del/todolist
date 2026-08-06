@@ -3,8 +3,8 @@
    ============================================================ */
 
 import { store, selectors, habitSelectors } from "../../store.js";
-import { SELECTORS, CIRCUMFERENCE, TOAST_DEFAULTS, MESSAGES } from "../../constants.js";
-import { $, toFa, dueStatusClass, formatDueLabel, formatPriorityLabel } from "../../utils.js";
+import { SELECTORS, CIRCUMFERENCE } from "../../constants.js";
+import { $, toFa } from "../../utils.js";
 
 /** رندر آمار تسک‌ها */
 export function renderStats() {
@@ -33,7 +33,8 @@ export function renderStats() {
   }
 
   // نوار پیشرفت پایین
-  if (bottomProgressText) bottomProgressText.textContent = `${toFa(stats.done)} / ${toFa(stats.total)}`;
+  if (bottomProgressText)
+    bottomProgressText.textContent = `${toFa(stats.done)} / ${toFa(stats.total)}`;
   if (bottomProgressBar) bottomProgressBar.style.width = `${stats.percent}%`;
 
   // آمار عادت‌ها در نویگیشن

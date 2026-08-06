@@ -4,7 +4,7 @@
 
 "use strict";
 
-import { DEFAULT_CATEGORIES, STORAGE_KEYS, CATEGORY_COLORS, CATEGORY_ICONS, HABIT_ICONS } from "./constants.js";
+import { DEFAULT_CATEGORIES, STORAGE_KEYS, CATEGORY_COLORS, CATEGORY_ICONS } from "./constants.js";
 import { handleStorageError, createTaskObject, normalizeSubtasks, genId, createRepeatTask, isOverdue, isDueToday, todayStr, dateOnlyStr, createHabitObject, normalizeHabitRepeatDays, calculateStreak, calculateCompletionRate, isHabitDueOnDate } from "./utils.js";
 
 /** ایجاد Store با Pattern Observer */

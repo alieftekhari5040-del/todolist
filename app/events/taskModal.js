@@ -2,11 +2,11 @@
    نئوتسک — Event Listeners (Task Modal)
    ============================================================ */
 
-import { SELECTORS } from "./constants.js";
-import { $ } from "./utils.js";
-import { closeTaskModal } from "./render/taskModal.js";
-import { handleQuickAdd, handleSaveTask } from "./handlers/tasks.js";
-import { addModalSubtask, deleteModalSubtask, updateModalSubtask } from "./render/taskModal.js";
+import { SELECTORS } from "../constants.js";
+import { $ } from "../utils.js";
+import { closeTaskModal } from "../render/taskModal.js";
+import { handleQuickAdd, handleSaveTask } from "../handlers/tasks.js";
+import { addModalSubtask, deleteModalSubtask, updateModalSubtask } from "../render/taskModal.js";
 
 export function initTaskModalEvents() {
   const taskModal = $(SELECTORS.taskModal);

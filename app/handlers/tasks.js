@@ -2,10 +2,15 @@
    نئوتسک — هندلرهای تسک (Task Handlers)
    ============================================================ */
 
-import { store, actions, selectors } from "../../store.js";
-import { SELECTORS, MESSAGES, PRIORITY_META } from "../../constants.js";
-import { $, $$, escapeHtml, toFa, validateTaskForm, showToast, genId, todayStr } from "../../utils.js";
-import { renderTaskModal, getModalSubtasks, getEditingId, setEditingId } from "../render/taskModal.js";
+import { store, actions } from "../../store.js";
+import { SELECTORS, MESSAGES } from "../../constants.js";
+import { $, validateTaskForm, showToast, genId } from "../../utils.js";
+import {
+  renderTaskModal,
+  getModalSubtasks,
+  getEditingId,
+  setEditingId,
+} from "../render/taskModal.js";
 import { renderAll } from "../main.js";
 
 /** باز کردن مودال افزودن تسک */

@@ -60,6 +60,6 @@ server.on("error", (err) => {
   process.exit(1);
 });
 
-server.listen(PORT, "127.0.0.1", () => {
+server.listen(PORT, "0.0.0.0", () => {
   console.log(`🚀 نئوتسک آماده است:  http://127.0.0.1:${PORT}`);
 });

@@ -2,9 +2,9 @@
    نئوتسک — Event Listeners (Habit Modal)
    ============================================================ */
 
-import { $, $$ } from "./utils.js";
-import { closeHabitModal } from "./render/habitModal.js";
-import { handleSaveHabit, handleRepeatPresetChange, handleWeekDayToggle } from "./handlers/habits.js";
+import { $, $$ } from "../utils.js";
+import { closeHabitModal } from "../render/habitModal.js";
+import { handleSaveHabit, handleRepeatPresetChange, handleWeekDayToggle } from "../handlers/habits.js";
 
 export function initHabitModalEvents() {
   const habitModal = $("#habitModal");

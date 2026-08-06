@@ -2,12 +2,11 @@
    نئوتسک — هندلرهای UI (UI Handlers)
    ============================================================ */
 
-import { store, actions } from "../../store.js";
-import { SELECTORS, FILTER_TABS, QUICK_FILTERS, SORT_OPTIONS, MESSAGES } from "../../constants.js";
-import { $, $$, escapeHtml, toFa, showToast, todayStr, formatDueLabel, formatPriorityLabel, dueStatusClass, genId } from "../../utils.js";
-import { renderTasks, renderFilterTabs, renderQuickFilters, renderSortOptions, renderCategoryOptions, renderSubtaskInputs, addModalSubtask, deleteModalSubtask, updateModalSubtask } from "../render/tasks.js";
+import { store, actions, habitActions } from "../../store.js";
+import { SELECTORS, MESSAGES } from "../../constants.js";
+import { $, $$, showToast } from "../../utils.js";
+import { renderTasks, renderFilterTabs, renderQuickFilters } from "../render/tasks.js";
 import { renderHabits, renderHabitSidebarFilters } from "../render/habits.js";
-import { renderSidebarTasks, renderSidebarHabits } from "../render/sidebar.js";
 import { renderStats } from "../render/stats.js";
 import { renderAll } from "../main.js";
 

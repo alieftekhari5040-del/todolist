@@ -2,10 +2,16 @@
    نئوتسک — هندلرهای عادت (Habit Handlers)
    ============================================================ */
 
-import { store, actions, habitActions, selectors, habitSelectors } from "../../store.js";
-import { SELECTORS, MESSAGES, HABIT_REPEAT_OPTIONS } from "../../constants.js";
-import { $, $$, escapeHtml, toFa, showToast, toLocalDateStr, genId } from "../../utils.js";
-import { renderHabitModal, updateRepeatPresets, updateWeekDaysVisibility, getSelectedRepeatDays, habitFormToObject } from "../render/habitModal.js";
+import { store, habitActions } from "../../store.js";
+import { MESSAGES } from "../../constants.js";
+import { $, $$, showToast, toLocalDateStr, genId } from "../../utils.js";
+import {
+  renderHabitModal,
+  updateRepeatPresets,
+  updateWeekDaysVisibility,
+  getSelectedRepeatDays,
+  habitFormToObject,
+} from "../render/habitModal.js";
 import { renderAll } from "../main.js";
 
 /** باز کردن مودال افزودن عادت */
@@ -172,8 +178,10 @@ export function handleWeekDayToggle(day) {
     const habitRepeatType = $("#habitRepeatType");
     if (habitRepeatType) {
       if (days.length === 7) habitRepeatType.value = "daily";
-      else if (days.length === 5 && !days.includes(5) && !days.includes(6)) habitRepeatType.value = "weekdays";
-      else if (days.length === 2 && days.includes(5) && days.includes(6)) habitRepeatType.value = "weekends";
+      else if (days.length === 5 && !days.includes(5) && !days.includes(6))
+        habitRepeatType.value = "weekdays";
+      else if (days.length === 2 && days.includes(5) && days.includes(6))
+        habitRepeatType.value = "weekends";
       else habitRepeatType.value = "custom";
     }
     updateRepeatPresets(habitRepeatType?.value || "custom");

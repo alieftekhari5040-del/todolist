@@ -2,9 +2,8 @@
    نئوتسک — رندر سایدبار (Sidebar Rendering)
    ============================================================ */
 
-import { store, selectors, habitSelectors, actions } from "../../store.js";
-import { SELECTORS, HABIT_REPEAT_OPTIONS, WEEK_DAYS } from "../../constants.js";
-import { $, $$, escapeHtml, toFa, toPersianDateFull, isHabitDueOnDate, calculateStreak, calculateCompletionRate, toLocalDateStr } from "../../utils.js";
+import { store } from "../../store.js";
+import { $, $$, escapeHtml, toFa, toLocalDateStr } from "../../utils.js";
 
 /** رندر سایدبار تسک‌ها */
 export function renderSidebarTasks() {
@@ -69,14 +68,16 @@ export function renderSidebarHabits() {
     return;
   }
 
-  sidebarHabits.innerHTML = habits.map((habit) => {
-    const streak = habit.currentStreak || 0;
-    const completedToday = habit.completions?.some((c) => c.split("T")[0] === toLocalDateStr(new Date())) || false;
-    const category = habit.categoryId
-      ? state.categories.find((c) => c.id === habit.categoryId)
-      : null;
+  sidebarHabits.innerHTML = habits
+    .map((habit) => {
+      const streak = habit.currentStreak || 0;
+      const completedToday =
+        habit.completions?.some((c) => c.split("T")[0] === toLocalDateStr(new Date())) || false;
+      const category = habit.categoryId
+        ? state.categories.find((c) => c.id === habit.categoryId)
+        : null;
 
-    return `
+      return `
       <div class="sidebar-habit ${completedToday ? "completed" : ""}" data-habit-id="${habit.id}" style="--habit-color: ${habit.color || "#a855f7"}">
         <div class="sidebar-habit-main">
           <span class="sidebar-habit-icon" style="background: ${habit.color || "#a855f7"}">${habit.icon || "🎯"}</span>
@@ -90,7 +91,8 @@ export function renderSidebarHabits() {
         </div>
       </div>
     `;
-  }).join("");
+    })
+    .join("");
 }
 
 /** رندر فیلترهای عادت در سایدبار */
@@ -112,9 +114,14 @@ export function renderHabitSidebarFilters() {
   // فیلتر دسته
   if (habitCategoryFilter) {
     const categories = state.categories;
-    habitCategoryFilter.innerHTML = `<option value="">همه دسته‌ها</option>` + categories.map(
-      (c) => `<option value="${c.id}" ${c.id === state.habitCategoryFilter ? "selected" : ""}>${c.icon} ${c.name}</option>`
-    ).join("");
+    habitCategoryFilter.innerHTML =
+      `<option value="">همه دسته‌ها</option>` +
+      categories
+        .map(
+          (c) =>
+            `<option value="${c.id}" ${c.id === state.habitCategoryFilter ? "selected" : ""}>${c.icon} ${c.name}</option>`
+        )
+        .join("");
   }
 
   // مرتب‌سازی
@@ -125,9 +132,12 @@ export function renderHabitSidebarFilters() {
       { value: "rate", label: "نرخ انجام" },
       { value: "created", label: "تاریخ ایجاد" },
     ];
-    habitSortSelect.innerHTML = sortOptions.map(
-      (opt) => `<option value="${opt.value}" ${state.habitSortBy === opt.value ? "selected" : ""}>${opt.label}</option>`
-    ).join("");
+    habitSortSelect.innerHTML = sortOptions
+      .map(
+        (opt) =>
+          `<option value="${opt.value}" ${state.habitSortBy === opt.value ? "selected" : ""}>${opt.label}</option>`
+      )
+      .join("");
   }
 
   // حالت نمایش

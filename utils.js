@@ -50,10 +50,27 @@ export function formatDatePersian(isoDate) {
 }
 
 /** فرار از کاراکترهای HTML */
-const ESCAPE_DIV = document.createElement("div");
+let ESCAPE_DIV = null;
+function getEscapeDiv() {
+  // ساخت lazy تا در محیط Node (تست‌ها) کرش نکند
+  if (!ESCAPE_DIV && typeof document !== "undefined") {
+    ESCAPE_DIV = document.createElement("div");
+  }
+  return ESCAPE_DIV;
+}
 export function escapeHtml(text) {
-  ESCAPE_DIV.textContent = text;
-  return ESCAPE_DIV.innerHTML;
+  const div = getEscapeDiv();
+  if (div) {
+    div.textContent = text;
+    return div.innerHTML;
+  }
+  // جایگزین بدون DOM برای محیط Node
+  return String(text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 /** بررسی سررسید گذشته */
@@ -294,21 +311,29 @@ export function calculateStreak(habit, upToDate = new Date()) {
   if (!habit.completions || habit.completions.length === 0) return 0;
   
   const completions = new Set(habit.completions.map(c => c.split("T")[0]));
+  
+  // اگر روزهای تکرار خالی یا نامعتبر بود، مثل تکرار روزانه رفتار کن
+  // (در غیر این صورت حلقه هرگز به روز منطبق نمی‌رسد و بینهایت می‌شود)
+  const repeatDays = (habit.repeatDays || []).filter(
+    (d) => Number.isInteger(d) && d >= 0 && d <= 6
+  );
+  const schedule = repeatDays.length > 0 ? repeatDays : [0, 1, 2, 3, 4, 5, 6];
+  
   let streak = 0;
   let checkDate = new Date(upToDate);
   
   // اگر امروز انجام نشده و دیروز هم انجام نشده، استریک صفر است
-  const todayStr = toLocalDateStr(checkDate);
+  const todayLocal = toLocalDateStr(checkDate);
   const yesterday = new Date(checkDate);
   yesterday.setDate(yesterday.getDate() - 1);
   const yesterdayStr = toLocalDateStr(yesterday);
   
-  if (!completions.has(todayStr) && !completions.has(yesterdayStr)) {
+  if (!completions.has(todayLocal) && !completions.has(yesterdayStr)) {
     return 0;
   }
   
   // اگر امروز انجام شده، از امروز شروع کن، وگرنه از دیروز
-  if (!completions.has(todayStr)) {
+  if (!completions.has(todayLocal)) {
     checkDate = yesterday;
   }
   
@@ -317,7 +342,7 @@ export function calculateStreak(habit, upToDate = new Date()) {
     const dayOfWeek = getPersianDayOfWeek(checkDate);
     
     // اگر این روز در برنامه تکرار نیست، به روز قبل برو
-    if (!habit.repeatDays.includes(dayOfWeek)) {
+    if (!schedule.includes(dayOfWeek)) {
       checkDate.setDate(checkDate.getDate() - 1);
       continue;
     }

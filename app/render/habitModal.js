@@ -3,8 +3,8 @@
    ============================================================ */
 
 import { store } from "../../store.js";
-import { SELECTORS, WEEK_DAYS, HABIT_ICONS, HABIT_REPEAT_OPTIONS } from "../../constants.js";
-import { $, $$, escapeHtml, toFa } from "../../utils.js";
+import { WEEK_DAYS, HABIT_ICONS } from "../../constants.js";
+import { $, $$ } from "../../utils.js";
 
 /** رندر مودال عادت */
 export function renderHabitModal(habit = null) {
@@ -28,34 +28,60 @@ export function renderHabitModal(habit = null) {
 
   // رندر آیکون‌ها
   if (habitIconPicker) {
-    habitIconPicker.innerHTML = HABIT_ICONS.map((icon) => `
+    habitIconPicker.innerHTML = HABIT_ICONS.map(
+      (icon) => `
       <button type="button" class="icon-option ${icon === (habit?.icon || "🎯") ? "active" : ""}" data-icon="${icon}" aria-label="${icon}">${icon}</button>
-    `).join("");
+    `
+    ).join("");
   }
 
   // رندر رنگ‌ها
-  const colors = ["#a855f7", "#8b5cf6", "#ec4899", "#f472b6", "#f87171", "#fb923c", "#fbbf24", "#84cc16", "#34d399", "#22d3ee", "#06b6d4", "#6366f1"];
+  const colors = [
+    "#a855f7",
+    "#8b5cf6",
+    "#ec4899",
+    "#f472b6",
+    "#f87171",
+    "#fb923c",
+    "#fbbf24",
+    "#84cc16",
+    "#34d399",
+    "#22d3ee",
+    "#06b6d4",
+    "#6366f1",
+  ];
   if (habitColorPicker) {
-    habitColorPicker.innerHTML = colors.map((color) => `
+    habitColorPicker.innerHTML = colors
+      .map(
+        (color) => `
       <button type="button" class="color-option ${color === (habit?.color || "#a855f7") ? "active" : ""}" data-color="${color}" style="background: ${color}" aria-label="${color}"></button>
-    `).join("");
+    `
+      )
+      .join("");
   }
 
   // رندر روزهای هفته
   if (weekDaysPicker) {
-    weekDaysPicker.innerHTML = WEEK_DAYS.map((day) => `
+    weekDaysPicker.innerHTML = WEEK_DAYS.map(
+      (day) => `
       <button type="button" class="week-day-btn ${habit?.repeatDays?.includes(day.value) ? "active" : ""}" data-day="${day.value}" aria-label="${day.name}">
         <span>${day.short}</span>
       </button>
-    `).join("");
+    `
+    ).join("");
   }
 
   // رندر دسته‌ها
   if (habitCategory) {
     const state = store.getState();
-    habitCategory.innerHTML = `<option value="">بدون دسته</option>` + state.categories.map(
-      (c) => `<option value="${c.id}" ${c.id === habit?.categoryId ? "selected" : ""}>${c.icon} ${c.name}</option>`
-    ).join("");
+    habitCategory.innerHTML =
+      `<option value="">بدون دسته</option>` +
+      state.categories
+        .map(
+          (c) =>
+            `<option value="${c.id}" ${c.id === habit?.categoryId ? "selected" : ""}>${c.icon} ${c.name}</option>`
+        )
+        .join("");
   }
 
   if (habit) {
@@ -84,7 +110,7 @@ export function renderHabitModal(habit = null) {
     habitCategory.value = "";
     habitTargetCount.value = 1;
     habitRepeatType.value = "daily";
-    habitRepeatDays.value = JSON.stringify([0,1,2,3,4,5,6]);
+    habitRepeatDays.value = JSON.stringify([0, 1, 2, 3, 4, 5, 6]);
     habitReminderTime.value = "";
     updateRepeatPresets("daily");
     updateWeekDaysVisibility("daily");

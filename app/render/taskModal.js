@@ -3,8 +3,8 @@
    ============================================================ */
 
 import { store } from "../../store.js";
-import { SELECTORS, MESSAGES, SORT_OPTIONS } from "../../constants.js";
-import { $, escapeHtml, toFa, genId } from "../../utils.js";
+import { SELECTORS } from "../../constants.js";
+import { $, escapeHtml, genId } from "../../utils.js";
 
 let modalSubtasks = [];
 let editingId = null;
@@ -14,9 +14,14 @@ export function renderCategoryOptions(selectEl) {
   if (!selectEl) return;
   const state = store.getState();
   const currentValue = selectEl.value;
-  selectEl.innerHTML = `<option value="">بدون دسته</option>` + state.categories.map(
-    (c) => `<option value="${c.id}" ${c.id === currentValue ? "selected" : ""}>${c.icon} ${c.name}</option>`
-  ).join("");
+  selectEl.innerHTML =
+    `<option value="">بدون دسته</option>` +
+    state.categories
+      .map(
+        (c) =>
+          `<option value="${c.id}" ${c.id === currentValue ? "selected" : ""}>${c.icon} ${c.name}</option>`
+      )
+      .join("");
 }
 
 /** رندر فیلدهای زیرتسک در مودال */
@@ -24,12 +29,16 @@ export function renderSubtaskInputs() {
   const subtaskInputs = $(SELECTORS.subtaskInputs);
   if (!subtaskInputs) return;
 
-  subtaskInputs.innerHTML = modalSubtasks.map((sub, index) => `
+  subtaskInputs.innerHTML = modalSubtasks
+    .map(
+      (sub, index) => `
     <div class="subtask-input-row" data-index="${index}">
       <input type="text" class="subtask-input" value="${escapeHtml(sub.text)}" data-subtask-index="${index}" placeholder="زیرتسک">
       <button type="button" class="icon-btn danger" data-del-subtask="${index}" aria-label="حذف زیرتسک">🗑️</button>
     </div>
-  `).join("");
+  `
+    )
+    .join("");
 }
 
 /** رندر مودال تسک */

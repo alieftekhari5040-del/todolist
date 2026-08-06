@@ -1,6 +1,6 @@
 /* ============================================================
    نئوتسک v3 — تست‌های واحد (بدون وابستگی، فقط Node)
-   اجرا:  node --test test/   یا  npm test
+   اجرا:  npm test   یا  node --test
    ============================================================ */
 import test from "node:test";
 import assert from "node:assert/strict";

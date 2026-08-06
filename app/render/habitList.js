@@ -2,15 +2,23 @@
    نئوتسک — رندر عادت‌ها (Habits Rendering) - Part 2
    ============================================================ */
 
-import { store, habitSelectors } from "../../store.js";
-import { SELECTORS, WEEK_DAYS, HABIT_ICONS, HABIT_REPEAT_OPTIONS } from "../../constants.js";
-import { $, $$, escapeHtml, toFa, toPersianDateFull, isHabitDueOnDate, calculateCompletionRate, toLocalDateStr } from "../../utils.js";
+import { WEEK_DAYS } from "../../constants.js";
+import {
+  $,
+  escapeHtml,
+  toFa,
+  toPersianDateFull,
+  isHabitDueOnDate,
+  calculateCompletionRate,
+  toLocalDateStr,
+} from "../../utils.js";
 
 /** رندر آیتم لیست عادت (حالت ماهانه) */
 export function renderHabitListItem(habit) {
   const streak = habit.currentStreak || 0;
   const rate = calculateCompletionRate(habit);
-  const completedToday = habit.completions?.some((c) => c.split("T")[0] === toLocalDateStr(new Date())) || false;
+  const completedToday =
+    habit.completions?.some((c) => c.split("T")[0] === toLocalDateStr(new Date())) || false;
 
   return `
     <div class="habit-list-item ${completedToday ? "completed" : ""}" data-habit-id="${habit.id}">
@@ -84,9 +92,13 @@ export function renderHabitWeekCalendar(habits) {
 export function renderRepeatInfo(habit) {
   if (!habit.repeatDays || habit.repeatDays.length === 0) return "بدون تکرار";
 
-  const dayNames = habit.repeatDays.map((d) => WEEK_DAYS.find((w) => w.value === d)?.short).filter(Boolean);
+  const dayNames = habit.repeatDays
+    .map((d) => WEEK_DAYS.find((w) => w.value === d)?.short)
+    .filter(Boolean);
   if (dayNames.length === 7) return "هر روز";
-  if (dayNames.length === 5 && !habit.repeatDays.includes(5) && !habit.repeatDays.includes(6)) return "شنبه تا چهارشنبه";
-  if (dayNames.length === 2 && habit.repeatDays.includes(5) && habit.repeatDays.includes(6)) return "پنجشنبه و جمعه";
+  if (dayNames.length === 5 && !habit.repeatDays.includes(5) && !habit.repeatDays.includes(6))
+    return "شنبه تا چهارشنبه";
+  if (dayNames.length === 2 && habit.repeatDays.includes(5) && habit.repeatDays.includes(6))
+    return "پنجشنبه و جمعه";
   return dayNames.join("، ");
 }

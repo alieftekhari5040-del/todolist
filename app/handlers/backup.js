@@ -4,7 +4,7 @@
 
 import { store, actions, buildBackupPayload } from "../../store.js";
 import { MESSAGES } from "../../constants.js";
-import { $, showToast, todayStr } from "../../utils.js";
+import { showToast, todayStr } from "../../utils.js";
 import { renderAll } from "../main.js";
 
 /** دانلود بکاپ */
@@ -35,7 +35,16 @@ export function importBackup(file) {
         throw new Error("فرمت فایل نامعتبر است");
       }
 
-      if (!confirm(MESSAGES.confirmImport(data.tasks.length, (data.categories || []).length, (data.habits || []).length))) return;
+      if (
+        !confirm(
+          MESSAGES.confirmImport(
+            data.tasks.length,
+            (data.categories || []).length,
+            (data.habits || []).length
+          )
+        )
+      )
+        return;
 
       const state = store.getState();
       const result = actions.hydrate(state, {

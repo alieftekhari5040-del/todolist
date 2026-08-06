@@ -3,8 +3,15 @@
    ============================================================ */
 
 import { store, habitSelectors } from "../../store.js";
-import { SELECTORS, WEEK_DAYS, HABIT_ICONS } from "../../constants.js";
-import { $, $$, escapeHtml, toFa, toPersianDateFull, isHabitDueOnDate, calculateCompletionRate, toLocalDateStr } from "../../utils.js";
+import {
+  $,
+  escapeHtml,
+  toFa,
+  isHabitDueOnDate,
+  calculateCompletionRate,
+  toLocalDateStr,
+} from "../../utils.js";
+import { renderHabitListItem, renderHabitWeekCalendar, renderRepeatInfo } from "./habitList.js";
 
 /** رندر محتوای عادت‌ها */
 export function renderHabits() {
@@ -75,7 +82,8 @@ function renderHabitCard(habit) {
   const streak = habit.currentStreak || 0;
   const rate = calculateCompletionRate(habit);
   const isDueToday = isHabitDueOnDate(habit, new Date());
-  const completedToday = habit.completions?.some((c) => c.split("T")[0] === toLocalDateStr(new Date())) || false;
+  const completedToday =
+    habit.completions?.some((c) => c.split("T")[0] === toLocalDateStr(new Date())) || false;
 
   const category = habit.categoryId
     ? store.getState().categories.find((c) => c.id === habit.categoryId)

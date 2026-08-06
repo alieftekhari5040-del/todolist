@@ -2,9 +2,14 @@
    نئوتسک — Event Listeners (Sidebar)
    ============================================================ */
 
-import { $, $$ } from "./utils.js";
-import { handleCategoryFilterChange } from "./handlers/ui.js";
-import { handleToggleHabit, handleEditHabit, handleArchiveHabit, handleDeleteHabit } from "./handlers/habits.js";
+import { $ } from "../utils.js";
+import { handleCategoryFilterChange } from "../handlers/ui.js";
+import {
+  handleToggleHabit,
+  handleEditHabit,
+  handleArchiveHabit,
+  handleDeleteHabit,
+} from "../handlers/habits.js";
 
 export function initSidebarEvents() {
   // دیلیگیشن برای سایدبار تسک‌ها
@@ -56,12 +61,12 @@ export function initSidebarEvents() {
           handleHabitWeekCellClick(habitId, date);
         }
       });
-    });
+    }
   });
 }
 
 function handleHabitWeekCellClick(habitId, date) {
-  import("./store.js").then(({ store, habitActions }) => {
+  import("../store.js").then(({ store, habitActions }) => {
     const state = store.getState();
     const habit = state.habits.find((h) => h.id === habitId);
     if (!habit) return;
@@ -74,9 +79,9 @@ function handleHabitWeekCellClick(habitId, date) {
       result = habitActions.addCompletion(state, habitId, date);
     }
     store.setState(result);
-    import("./main.js").then(({ persistAndRender }) => persistAndRender());
-    import("./utils.js").then(({ showToast }) => {
-      import("./constants.js").then(({ MESSAGES }) => {
+    import("../main.js").then(({ renderAll }) => renderAll());
+    import("../utils.js").then(({ showToast }) => {
+      import("../constants.js").then(({ MESSAGES }) => {
         showToast(isCompleted ? MESSAGES.habitUncompleted : MESSAGES.habitCompleted, "success");
       });
     });

@@ -2,12 +2,12 @@
    نئوتسک — Event Listeners (UI Controls)
    ============================================================ */
 
-import { $, $$ } from "./utils.js";
-import { SELECTORS } from "./constants.js";
-import { handleAddHabit } from "./handlers/habits.js";
-import { handleAddCategory } from "./handlers/categories.js";
-import { downloadBackup, importBackup } from "./handlers/backup.js";
-import { handleNavTabChange, handleFilterChange, handleQuickFilterChange, handleSortChange, handleCategoryFilterChange, handleSearch, handleHabitFilterChange, handleHabitCategoryFilterChange, handleHabitSortChange, handleHabitViewModeChange, handleFocusModeToggle } from "./handlers/ui.js";
+import { $, $$ } from "../utils.js";
+import { SELECTORS } from "../constants.js";
+import { handleAddHabit } from "../handlers/habits.js";
+import { handleAddCategory } from "../handlers/categories.js";
+import { downloadBackup, importBackup } from "../handlers/backup.js";
+import { handleNavTabChange, handleFilterChange, handleQuickFilterChange, handleSortChange, handleCategoryFilterChange, handleSearch, handleHabitFilterChange, handleHabitCategoryFilterChange, handleHabitSortChange, handleHabitViewModeChange, handleFocusModeToggle } from "../handlers/ui.js";
 
 export function initUIEvents() {
   // دکمه افزودن عادت

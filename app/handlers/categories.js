@@ -4,7 +4,7 @@
 
 import { store, actions } from "../../store.js";
 import { MESSAGES } from "../../constants.js";
-import { $, showToast } from "../../utils.js";
+import { showToast } from "../../utils.js";
 import { renderAll } from "../main.js";
 
 /** افزودن دسته */

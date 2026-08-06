@@ -2,10 +2,10 @@
    نئوتسک — Event Listeners (Task List)
    ============================================================ */
 
-import { store, actions } from "./store.js";
-import { SELECTORS } from "./constants.js";
-import { $ } from "./utils.js";
-import { handleToggleTask, handleEditTask, handleDeleteTask } from "./handlers/tasks.js";
+import { store, actions } from "../store.js";
+import { SELECTORS } from "../constants.js";
+import { $ } from "../utils.js";
+import { handleToggleTask, handleEditTask, handleDeleteTask } from "../handlers/tasks.js";
 
 let dragSource = null;
 

@@ -3,11 +3,16 @@
    ============================================================ */
 
 import { store, selectors } from "../../store.js";
-import { SELECTORS, PRIORITY_META, MESSAGES, FILTER_TABS, QUICK_FILTERS, SORT_OPTIONS } from "../../constants.js";
-import { $, escapeHtml, toFa, formatPriorityLabel, subtaskStats, renderSubtasksPreview, dueStatusClass, formatDueLabel, genId } from "../../utils.js";
-
-let modalSubtasks = [];
-let editingId = null;
+import { SELECTORS, PRIORITY_META, MESSAGES, QUICK_FILTERS } from "../../constants.js";
+import {
+  $,
+  escapeHtml,
+  toFa,
+  subtaskStats,
+  renderSubtasksPreview,
+  dueStatusClass,
+  formatDueLabel,
+} from "../../utils.js";
 
 /** رندر لیست تسک‌ها */
 export function renderTasks() {
@@ -49,8 +54,12 @@ export function renderTasks() {
   if (tasks.length === 0) {
     taskList.innerHTML = "";
     if (emptyState) emptyState.style.display = "block";
-    if (emptyTitle) emptyTitle.textContent = state.searchQuery ? MESSAGES.noResultsTitle : MESSAGES.emptyTitle;
-    if (emptyDesc) emptyDesc.textContent = state.searchQuery ? MESSAGES.noResultsDesc(state.searchQuery) : MESSAGES.emptyDesc;
+    if (emptyTitle)
+      emptyTitle.textContent = state.searchQuery ? MESSAGES.noResultsTitle : MESSAGES.emptyTitle;
+    if (emptyDesc)
+      emptyDesc.textContent = state.searchQuery
+        ? MESSAGES.noResultsDesc(state.searchQuery)
+        : MESSAGES.emptyDesc;
     return;
   }
 
@@ -65,7 +74,7 @@ function renderTaskItem(task) {
   const isOverdue = dueStatusClass(task) === "overdue";
   const isDueToday = dueStatusClass(task) === "due-today";
   const priorityMeta = PRIORITY_META[task.priority] || PRIORITY_META.medium;
-  const { done, total } = subtaskStats(task);
+  const { total } = subtaskStats(task);
   const subtasksHtml = renderSubtasksPreview(task);
 
   const category = task.categoryId

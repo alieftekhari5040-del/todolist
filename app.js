@@ -167,7 +167,7 @@ function renderAll() {
   renderHabitCategoryFilter(state);
   renderHabits(state);
   renderHabitStats(state);
-  renderHabitWeekCalendar(state);
+  renderHabitWeekCalendar();
   updateNavBadges(state);
 
   persistState(state);
@@ -402,8 +402,8 @@ function renderWeekDaysPicker(selected = [0,1,2,3,4,5,6]) {
 function renderHabits(state) {
   const mode = state.habitViewMode || "today";
   if (mode === "today") renderTodayHabits(state);
-  else if (mode === "week") renderWeekHabits(state);
-  else renderMonthHabits(state);
+  else if (mode === "week") renderWeekHabits();
+  else renderMonthHabits();
 }
 
 function renderTodayHabits(state) {
@@ -466,14 +466,14 @@ function renderTodayHabits(state) {
   }).join("");
 }
 
-function renderWeekHabits(state) {
+function renderWeekHabits() {
   DOM.habitsSectionTitle.textContent = "نمای هفتگی";
   DOM.habitWeekCalendar.hidden = false;
   DOM.habitList.parentElement.style.display = "none";
   // TODO: Full week view can be expanded here
 }
 
-function renderMonthHabits(state) {
+function renderMonthHabits() {
   DOM.habitsSectionTitle.textContent = "نمای ماهانه";
   DOM.habitWeekCalendar.hidden = false;
   DOM.habitList.parentElement.style.display = "none";
@@ -493,7 +493,7 @@ function renderHabitStats(state) {
   DOM.habitBestStreakStat.textContent = toFa(best);
 }
 
-function renderHabitWeekCalendar(state) {
+function renderHabitWeekCalendar() {
   // Simple week calendar (kept from original for stability)
   const today = new Date();
   const start = new Date(today);
@@ -776,7 +776,7 @@ function init() {
             renderAll();
             showToast(MESSAGES.backupRestored, "success");
           }
-        } catch (err) {
+        } catch {
           showToast(MESSAGES.importError, "error");
         }
       };
@@ -856,13 +856,10 @@ function init() {
   });
 
   // Drag & Drop (basic)
-  let dragId = null;
-  DOM.taskList.addEventListener("dragstart", e => {
-    const item = e.target.closest("[data-task-id]");
-    if (item) dragId = item.dataset.taskId;
+  DOM.taskList.addEventListener("dragstart", () => {
+    // Simplified drag drop (full version was in original)
   });
   DOM.taskList.addEventListener("drop", e => {
-    // Simplified drag drop (full version was in original)
     e.preventDefault();
   });
 
