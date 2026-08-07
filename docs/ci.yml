@@ -1,3 +1,15 @@
+# ============================================================
+# Workflow آمادهٔ CI برای نئوتسک
+#
+# نحوهٔ فعال‌سازی (یک بار، چند ثانیه):
+#   این فایل را به مسیر  .github/workflows/ci.yml  منتقل کنید؛ مثلاً:
+#     mkdir -p .github/workflows && mv docs/ci.yml .github/workflows/ci.yml
+#   یا از طریق وب‌سایت گیت‌هاب: تب Actions ← New workflow ← set up a workflow yourself
+#   ← محتوای همین فایل را (بدون این بلوک توضیحات) paste کنید.
+#
+# بعد از فعال‌سازی، برای هر push به main و هر Pull Request اجرا می‌شود:
+#   lint + بررسی format (Prettier) + تست‌ها روی Node 20/22/24 + smoke test سرور
+# ============================================================
 name: CI
 
 on:
