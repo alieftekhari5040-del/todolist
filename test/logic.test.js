@@ -47,7 +47,12 @@ globalThis.localStorage = {
   clear: () => storage.clear(),
 };
 
-const freshState = () => ({ ...defaultAppState, tasks: [], habits: [], categories: [...DEFAULT_CATEGORIES] });
+const freshState = () => ({
+  ...defaultAppState,
+  tasks: [],
+  habits: [],
+  categories: [...DEFAULT_CATEGORIES],
+});
 
 /* ================= constants ================= */
 test("constants: کلید ذخیره‌سازی عادت‌ها تعریف شده است", () => {
@@ -147,7 +152,10 @@ test("utils: استریک عادت", () => {
   };
   assert.equal(calculateStreak(habit), 2);
 
-  const onlyToday = { repeatDays: [0, 1, 2, 3, 4, 5, 6], completions: [`${todayStr()}T10:00:00.000Z`] };
+  const onlyToday = {
+    repeatDays: [0, 1, 2, 3, 4, 5, 6],
+    completions: [`${todayStr()}T10:00:00.000Z`],
+  };
   assert.equal(calculateStreak(onlyToday), 1);
 
   const noComple = { repeatDays: [0, 1, 2, 3, 4, 5, 6], completions: [] };
@@ -228,7 +236,10 @@ test("actions: مدیریت دسته‌ها", () => {
   const taskId = state.tasks[0].id;
 
   r = actions.deleteCategory(state, catId);
-  assert.equal(r.categories.some((c) => c.id === catId), false);
+  assert.equal(
+    r.categories.some((c) => c.id === catId),
+    false
+  );
   assert.equal(r.tasks.find((t) => t.id === taskId).categoryId, null);
 });
 
@@ -294,7 +305,12 @@ test("habitSelectors: آمار عادت‌ها", () => {
 
 /* ================= backup ================= */
 test("backup: باید شامل عادت‌ها باشد", () => {
-  const state = { ...freshState(), habits: [{ id: "h1", title: "عادت" }], tasks: [], categories: [] };
+  const state = {
+    ...freshState(),
+    habits: [{ id: "h1", title: "عادت" }],
+    tasks: [],
+    categories: [],
+  };
   const payload = buildBackupPayload(state);
   assert.ok(Array.isArray(payload.habits));
   assert.equal(payload.habits.length, 1);
@@ -317,6 +333,3 @@ test("persistence: ذخیره و بازیابی کامل (با عادت)", () =>
   assert.equal(loaded.habits.length, 1);
   assert.ok(loaded.categories.length >= 4);
 });
-
-
-

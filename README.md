@@ -3,6 +3,7 @@
 > **v3.1.0 — The Best Release** — Luxurious neon dark theme • 100% offline • Full bilingual (Persian + English) • Exact Focus Mode screenshot match
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![CI](https://github.com/alieftekhari5040-del/todolist/actions/workflows/ci.yml/badge.svg)](https://github.com/alieftekhari5040-del/todolist/actions/workflows/ci.yml)
 [![Stars](https://img.shields.io/github/stars/alieftekhari5040-del/todolist?style=social)](https://github.com/alieftekhari5040-del/todolist/stargazers)
 [![JavaScript](https://img.shields.io/badge/JavaScript-Pure%20ESM-blue)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![Responsive](https://img.shields.io/badge/Responsive-Yes-success)](https://github.com/alieftekhari5040-del/todolist)
@@ -44,6 +45,7 @@ node server/server.js
 ## ✨ Key Features
 
 ### ✅ Powerful Task Management
+
 - Priority levels (High / Medium / Low)
 - Due dates + precise time
 - Recurring tasks (daily / weekly)
@@ -55,6 +57,7 @@ node server/server.js
 - **Drag & Drop** reordering
 
 ### 🔥 Intelligent Habit Tracking
+
 - Real **streaks** with smart calculations
 - Completion rate analytics
 - Flexible repeat schedules (daily, weekdays, weekends, custom)
@@ -64,6 +67,7 @@ node server/server.js
 - Reminders support
 
 ### 🎨 Premium Experience
+
 - Luxurious **neon dark theme**
 - Fully **Persian RTL** interface
 - Offline-first with `localStorage`
@@ -76,12 +80,12 @@ node server/server.js
 
 ## ⌨️ Keyboard Shortcuts
 
-| Key       | Action                     |
-|-----------|----------------------------|
-| `N`       | New task                   |
-| `/`       | Focus search               |
-| `Esc`     | Close modals               |
-| `Enter`   | Add subtask (in modal)     |
+| Key     | Action                 |
+| ------- | ---------------------- |
+| `N`     | New task               |
+| `/`     | Focus search           |
+| `Esc`   | Close modals           |
+| `Enter` | Add subtask (in modal) |
 
 ---
 
@@ -109,32 +113,43 @@ python3 -m http.server 8000
 
 > ⚠️ The app uses ES Modules. Always open via an HTTP server (never `file://`).
 
+Optional environment variables for the dev server:
+
+| Variable | Default     | Description                                        |
+| -------- | ----------- | -------------------------------------------------- |
+| `PORT`   | `8000`      | Port to listen on                                  |
+| `HOST`   | `127.0.0.1` | Bind address (keep `127.0.0.1` for local-only use) |
+
+All app data stays on your device in `localStorage` — nothing is sent anywhere.
+
 ---
 
 ## 📁 Project Structure
 
 ```
 todolist/
-├── app.js                 # Production application (clean, 887 lines)
+├── app.js                 # Production application (entry point loaded by index.html)
 ├── index.html             # Main UI + SEO meta
 ├── style.css              # Neon dark theme + animations
 ├── store.js               # State management (Store + Actions + Selectors)
 ├── utils.js               # Helpers, Persian calendar, streaks
 ├── constants.js           # Constants & messages
 │
-├── app/                   # Modular foundation (future-proof)
-│   ├── events/
+├── app/                   # ⚠️ Incomplete modular refactor — NOT loaded by the app
+│   ├── events/            #    (work-in-progress; kept for reference, see CONTRIBUTING)
 │   ├── handlers/
 │   ├── render/
 │   └── main.js
+├── i18n.js                # ⚠️ Draft bilingual dictionary — not yet wired into the UI
 │
-├── server/                # Lightweight dev server
-├── test/                  # Unit tests
-├── assets/                # Fonts + favicon
-├── .github/               # Issue templates, CI, contributing
+├── server/                # Lightweight dev server (no dependencies)
+├── test/                  # Unit tests (node --test)
+├── assets/                # Fonts + favicon + screenshots
+├── .github/               # CI workflow, Dependabot, issue/PR templates, contributing
 ├── run.sh                 # One-click launcher
 ├── package.json
 ├── LICENSE
+├── SECURITY.md
 ├── CHANGELOG.md
 └── README.md
 ```
@@ -143,23 +158,29 @@ todolist/
 
 ## 🧪 Testing & Quality
 
+> Prerequisites: **Node.js 20+** (only needed for the dev server & tooling — the app itself runs entirely in the browser).
+
 ```bash
-npm test          # Run unit tests
-npm run lint      # ESLint
-npm run format    # Prettier
+npm install        # Install dev tooling (ESLint + Prettier)
+npm test           # Run 27 unit tests (node --test)
+npm run lint       # ESLint
+npm run format:check  # Prettier check
+npm run format     # Prettier write
 ```
 
-Full test coverage includes:
-- Store & actions
+Test coverage includes:
+
+- Store & actions (tasks, categories)
 - Selectors & filtering
 - Habit streaks & completion rates
 - Backup system
 - Form validation
 
 **Dev tooling included:**
-- ESLint + Prettier
-- Husky + lint-staged
-- GitHub Actions CI (Node 18/20/22)
+
+- ESLint 10 + Prettier 3
+- GitHub Actions CI — lint, format, tests on Node 20/22/24 + server smoke test
+- Dependabot (weekly npm + GitHub Actions updates)
 - `.editorconfig`
 
 ---
@@ -178,12 +199,15 @@ Full test coverage includes:
 ## 📸 Screenshots
 
 ### Tasks Dashboard
+
 ![Tasks Dashboard](assets/screenshots/tasks.png)
 
 ### Habits with Week & Month Calendars
+
 ![Habits + Calendars](assets/screenshots/habits.png)
 
 ### Focus Mode
+
 ![Focus Mode](assets/screenshots/focus.png)
 
 > Real screenshots from the polished v3.1.0 neon experience. Open the live demo to interact with the full Persian RTL interface.
@@ -209,6 +233,13 @@ We welcome contributions!
 5. Commit and open a Pull Request
 
 Please follow the existing code style.
+
+---
+
+## 🔒 Security
+
+All data lives in your browser's `localStorage` — no accounts, no analytics, no network calls.
+To report a vulnerability, please see [SECURITY.md](SECURITY.md).
 
 ---
 

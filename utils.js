@@ -49,11 +49,12 @@ export function formatDatePersian(isoDate) {
   }
 }
 
-/** فرار از کاراکترهای HTML */
-const ESCAPE_DIV = document.createElement("div");
+/** فرار از کاراکترهای HTML — div به‌صورت lazy ساخته می‌شود تا ماژول در Node (تست‌ها) هم import شود */
+let escapeDiv = null;
 export function escapeHtml(text) {
-  ESCAPE_DIV.textContent = text;
-  return ESCAPE_DIV.innerHTML;
+  escapeDiv ??= document.createElement("div");
+  escapeDiv.textContent = text;
+  return escapeDiv.innerHTML;
 }
 
 /** بررسی سررسید گذشته */
@@ -107,7 +108,7 @@ export function subtaskStats(task) {
 export function normalizeSubtasks(subtasks) {
   return (subtasks || [])
     .map((s) => {
-      const raw = typeof s === "string" ? s : (s && s.text !== undefined ? s.text : s);
+      const raw = typeof s === "string" ? s : s && s.text !== undefined ? s.text : s;
       return {
         id: s && s.id ? s.id : genId(),
         text: String(raw).trim(),
@@ -121,15 +122,20 @@ export function normalizeSubtasks(subtasks) {
 export function renderSubtasksPreview(task) {
   const subs = task.subtasks || [];
   if (subs.length === 0) return "";
-  
+
   return `
     <div class="subtask-preview">
-      ${subs.slice(0, 3).map(s => `
+      ${subs
+        .slice(0, 3)
+        .map(
+          (s) => `
         <div class="subtask-preview-item ${s.done ? "done" : ""}">
           <span class="mini-check"></span>
           <span>${escapeHtml(s.text)}</span>
         </div>
-      `).join("")}
+      `
+        )
+        .join("")}
       ${subs.length > 3 ? `<div class="subtask-preview-item">+${toFa(subs.length - 3)} زیرتسک دیگر</div>` : ""}
     </div>
   `;
@@ -177,7 +183,11 @@ export function createRepeatTask(completedTask) {
     dueDate: nextDueDate,
     dueTime: completedTask.dueTime,
     repeat: completedTask.repeat,
-    subtasks: (completedTask.subtasks || []).map((s) => ({ id: genId(), text: s.text, done: false })),
+    subtasks: (completedTask.subtasks || []).map((s) => ({
+      id: genId(),
+      text: s.text,
+      done: false,
+    })),
     completed: false,
     completedAt: null,
     createdAt: Date.now(),
@@ -284,7 +294,7 @@ export function getPersianDayOfWeek(date) {
 export function isHabitDueOnDate(habit, date) {
   const d = date instanceof Date ? date : new Date(date);
   const dayOfWeek = getPersianDayOfWeek(d);
-  
+
   if (!habit.repeatDays || habit.repeatDays.length === 0) return false;
   return habit.repeatDays.includes(dayOfWeek);
 }
@@ -292,36 +302,43 @@ export function isHabitDueOnDate(habit, date) {
 /** محاسبه استریک (رایج) عادت */
 export function calculateStreak(habit, upToDate = new Date()) {
   if (!habit.completions || habit.completions.length === 0) return 0;
-  
-  const completions = new Set(habit.completions.map(c => c.split("T")[0]));
+
+  const completions = new Set(habit.completions.map((c) => c.split("T")[0]));
   let streak = 0;
   let checkDate = new Date(upToDate);
-  
+
   // اگر امروز انجام نشده و دیروز هم انجام نشده، استریک صفر است
   const todayStr = toLocalDateStr(checkDate);
   const yesterday = new Date(checkDate);
   yesterday.setDate(yesterday.getDate() - 1);
   const yesterdayStr = toLocalDateStr(yesterday);
-  
+
   if (!completions.has(todayStr) && !completions.has(yesterdayStr)) {
     return 0;
   }
-  
+
   // اگر امروز انجام شده، از امروز شروع کن، وگرنه از دیروز
   if (!completions.has(todayStr)) {
     checkDate = yesterday;
   }
-  
+
+  // اگر برنامه تکرار خالی باشد، «روزانه» فرض می‌شود؛ در غیر این صورت حلقه زیر
+  // هیچ روز واجد شرطی پیدا نمی‌کند و تا بی‌نهایت ادامه می‌یابد (فریز UI/تست)
+  const dueDays =
+    Array.isArray(habit.repeatDays) && habit.repeatDays.length > 0
+      ? habit.repeatDays
+      : [0, 1, 2, 3, 4, 5, 6];
+
   while (true) {
     const dateStr = toLocalDateStr(checkDate);
     const dayOfWeek = getPersianDayOfWeek(checkDate);
-    
+
     // اگر این روز در برنامه تکرار نیست، به روز قبل برو
-    if (!habit.repeatDays.includes(dayOfWeek)) {
+    if (!dueDays.includes(dayOfWeek)) {
       checkDate.setDate(checkDate.getDate() - 1);
       continue;
     }
-    
+
     if (completions.has(dateStr)) {
       streak++;
       checkDate.setDate(checkDate.getDate() - 1);
@@ -329,22 +346,22 @@ export function calculateStreak(habit, upToDate = new Date()) {
       break;
     }
   }
-  
+
   return streak;
 }
 
 /** محاسبه نرخ انجام (Completion Rate) */
 export function calculateCompletionRate(habit, days = 30) {
   if (!habit.repeatDays || habit.repeatDays.length === 0) return 0;
-  
+
   const endDate = new Date();
   const startDate = new Date(endDate);
   startDate.setDate(startDate.getDate() - days + 1);
-  
+
   let expectedDays = 0;
   let completedDays = 0;
-  const completions = new Set(habit.completions?.map(c => c.split("T")[0]) || []);
-  
+  const completions = new Set(habit.completions?.map((c) => c.split("T")[0]) || []);
+
   const checkDate = new Date(startDate);
   while (checkDate <= endDate) {
     const dayOfWeek = getPersianDayOfWeek(checkDate);
@@ -357,7 +374,7 @@ export function calculateCompletionRate(habit, days = 30) {
     }
     checkDate.setDate(checkDate.getDate() + 1);
   }
-  
+
   return expectedDays === 0 ? 0 : Math.round((completedDays / expectedDays) * 100);
 }
 
@@ -385,11 +402,11 @@ export function createHabitObject(data) {
 /** نرمال‌سازی روزهای تکرار عادت */
 export function normalizeHabitRepeatDays(repeatType, customDays) {
   const presets = {
-    daily: [0,1,2,3,4,5,6],
-    weekdays: [0,1,2,3,4],
-    weekends: [5,6],
+    daily: [0, 1, 2, 3, 4, 5, 6],
+    weekdays: [0, 1, 2, 3, 4],
+    weekends: [5, 6],
   };
-  
+
   if (presets[repeatType]) {
     return [...presets[repeatType]];
   }
