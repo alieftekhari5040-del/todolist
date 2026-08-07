@@ -4,8 +4,23 @@
 
 "use strict";
 
-import { DEFAULT_CATEGORIES, STORAGE_KEYS, CATEGORY_COLORS, CATEGORY_ICONS, HABIT_ICONS } from "./constants.js";
-import { handleStorageError, createTaskObject, normalizeSubtasks, genId, createRepeatTask, isOverdue, isDueToday, todayStr, dateOnlyStr, createHabitObject, normalizeHabitRepeatDays, calculateStreak, calculateCompletionRate, isHabitDueOnDate } from "./utils.js";
+import { DEFAULT_CATEGORIES, STORAGE_KEYS, CATEGORY_COLORS, CATEGORY_ICONS } from "./constants.js";
+import {
+  handleStorageError,
+  createTaskObject,
+  normalizeSubtasks,
+  genId,
+  createRepeatTask,
+  isOverdue,
+  isDueToday,
+  todayStr,
+  dateOnlyStr,
+  createHabitObject,
+  normalizeHabitRepeatDays,
+  calculateStreak,
+  calculateCompletionRate,
+  isHabitDueOnDate,
+} from "./utils.js";
 
 /** ایجاد Store با Pattern Observer */
 export function createStore(initialState = {}) {
@@ -147,8 +162,8 @@ function sortTasks(tasks, sortBy) {
     case "priority": {
       const order = { high: 0, medium: 1, low: 2 };
       sorted.sort((a, b) => {
-        const oa = a.completed ? 3 : order[a.priority] ?? 2;
-        const ob = b.completed ? 3 : order[b.priority] ?? 2;
+        const oa = a.completed ? 3 : (order[a.priority] ?? 2);
+        const ob = b.completed ? 3 : (order[b.priority] ?? 2);
         return oa - ob;
       });
       break;
@@ -200,7 +215,9 @@ export const selectors = {
 
     // حالت فوکوس
     if (state.focusMode) {
-      tasks = tasks.filter((t) => !t.completed && (t.priority === "high" || isOverdue(t) || isDueToday(t)));
+      tasks = tasks.filter(
+        (t) => !t.completed && (t.priority === "high" || isOverdue(t) || isDueToday(t))
+      );
     }
 
     // مرتب‌سازی
@@ -265,7 +282,7 @@ export const selectors = {
 /** مرتب‌سازی عادت‌ها */
 function sortHabits(habits, sortBy) {
   const sorted = [...habits];
-  
+
   switch (sortBy) {
     case "streak":
       sorted.sort((a, b) => (b.currentStreak || 0) - (a.currentStreak || 0));
@@ -280,7 +297,7 @@ function sortHabits(habits, sortBy) {
       sorted.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       break;
   }
-  
+
   return sorted;
 }
 
@@ -290,36 +307,36 @@ export const habitSelectors = {
   getVisibleHabits: (state) => {
     let habits;
     if (state.habitFilter === "archived") {
-      habits = state.habits.filter(h => h.archived);
+      habits = state.habits.filter((h) => h.archived);
     } else {
-      habits = state.habits.filter(h => !h.archived);
+      habits = state.habits.filter((h) => !h.archived);
     }
-    
+
     // فیلتر دسته
     if (state.habitCategoryFilter) {
-      habits = habits.filter(h => h.categoryId === state.habitCategoryFilter);
+      habits = habits.filter((h) => h.categoryId === state.habitCategoryFilter);
     }
-    
+
     // مرتب‌سازی
     habits = sortHabits(habits, state.habitSortBy);
-    
+
     return habits;
   },
-  
+
   /** عادت‌های امروز */
   getTodayHabits: (state) => {
     const today = new Date();
     return state.habits
-      .filter(h => !h.archived && isHabitDueOnDate(h, today))
-      .map(h => ({
+      .filter((h) => !h.archived && isHabitDueOnDate(h, today))
+      .map((h) => ({
         ...h,
-        isCompleted: h.completions?.some(c => c.startsWith(todayStr())) || false,
+        isCompleted: h.completions?.some((c) => c.startsWith(todayStr())) || false,
         streak: calculateStreak(h),
         rate: calculateCompletionRate(h),
       }))
       .sort((a, b) => (b.currentStreak || 0) - (a.currentStreak || 0));
   },
-  
+
   /** آمار کلی عادت‌ها */
   getHabitStats: (state) => {
     const today = new Date();
@@ -328,17 +345,17 @@ export const habitSelectors = {
     let dueToday = 0;
     let completedToday = 0;
     let streakSum = 0;
-    
+
     for (const h of state.habits) {
       if (h.archived) continue;
       total++;
       streakSum += h.currentStreak || 0;
       if (isHabitDueOnDate(h, today)) {
         dueToday++;
-        if (h.completions?.some(c => c.startsWith(todayStrVal))) completedToday++;
+        if (h.completions?.some((c) => c.startsWith(todayStrVal))) completedToday++;
       }
     }
-    
+
     return {
       total,
       dueToday,
@@ -356,12 +373,12 @@ export const habitActions = {
     const habit = createHabitObject(habitData);
     return { habits: [habit, ...state.habits] };
   },
-  
+
   /** به‌روزرسانی عادت */
   updateHabit: (state, id, habitData) => {
     const repeatDays = normalizeHabitRepeatDays(habitData.repeatType, habitData.repeatDays);
     return {
-      habits: state.habits.map(h =>
+      habits: state.habits.map((h) =>
         h.id === id
           ? {
               ...h,
@@ -379,52 +396,48 @@ export const habitActions = {
       ),
     };
   },
-  
+
   /** تغییر وضعیت انجام عادت برای امروز */
   toggleHabitToday: (state, id) => {
     const today = todayStr();
-    const habit = state.habits.find(h => h.id === id);
+    const habit = state.habits.find((h) => h.id === id);
     if (!habit) return {};
-    
-    const isCompleted = habit.completions?.some(c => c.startsWith(today)) || false;
+
+    const isCompleted = habit.completions?.some((c) => c.startsWith(today)) || false;
     let newCompletions;
-    
+
     if (isCompleted) {
-      newCompletions = habit.completions.filter(c => !c.startsWith(today));
+      newCompletions = habit.completions.filter((c) => !c.startsWith(today));
     } else {
       newCompletions = [...(habit.completions || []), new Date().toISOString()];
     }
-    
+
     const streak = calculateStreak({ ...habit, completions: newCompletions });
     const bestStreak = Math.max(streak, habit.bestStreak || 0);
-    
+
     return {
-      habits: state.habits.map(h =>
-        h.id === id
-          ? { ...h, completions: newCompletions, currentStreak: streak, bestStreak }
-          : h
+      habits: state.habits.map((h) =>
+        h.id === id ? { ...h, completions: newCompletions, currentStreak: streak, bestStreak } : h
       ),
     };
   },
-  
+
   /** حذف عادت */
   deleteHabit: (state, id) => {
-    const index = state.habits.findIndex(h => h.id === id);
+    const index = state.habits.findIndex((h) => h.id === id);
     if (index === -1) return {};
-    
-    const newHabits = state.habits.filter(h => h.id !== id);
+
+    const newHabits = state.habits.filter((h) => h.id !== id);
     return { habits: newHabits };
   },
-  
+
   /** بایگانی/بازگردانی عادت */
   toggleArchiveHabit: (state, id) => {
     return {
-      habits: state.habits.map(h =>
-        h.id === id ? { ...h, archived: !h.archived } : h
-      ),
+      habits: state.habits.map((h) => (h.id === id ? { ...h, archived: !h.archived } : h)),
     };
   },
-  
+
   /** تنظیم فیلترهای عادت */
   setHabitFilter: (state, habitFilter) => ({ habitFilter }),
   setHabitCategoryFilter: (state, habitCategoryFilter) => ({ habitCategoryFilter }),
@@ -466,7 +479,11 @@ export const actions = {
     const task = state.tasks.find((t) => t.id === id);
     if (!task) return {};
 
-    const updated = { ...task, completed: !task.completed, completedAt: !task.completed ? Date.now() : null };
+    const updated = {
+      ...task,
+      completed: !task.completed,
+      completedAt: !task.completed ? Date.now() : null,
+    };
     let newTasks = state.tasks.map((t) => (t.id === id ? updated : t));
 
     // اگر تکرار فعال بود، تسک جدید بساز

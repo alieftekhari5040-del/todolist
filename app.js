@@ -2,7 +2,7 @@
  * Neotask v3 — Final Clean Release
  * A professional, fully client-side Persian todo + habit tracker
  * Built with pure ESM, localStorage, and beautiful neon design
- * 
+ *
  * @version 3.1.0
  * @author alieftekhari5040-del
  */
@@ -15,20 +15,44 @@
 
 // ====================== IMPORTS ======================
 import {
-  store, actions, habitActions, selectors, habitSelectors,
-  persistState, loadPersistedState, buildBackupPayload
+  store,
+  actions,
+  habitActions,
+  selectors,
+  habitSelectors,
+  persistState,
+  loadPersistedState,
+  buildBackupPayload,
 } from "./store.js";
 
 import {
-  SELECTORS, QUICK_FILTERS, FILTER_TABS, PRIORITY_META,
-  MESSAGES, CIRCUMFERENCE, WEEK_DAYS, HABIT_ICONS
+  SELECTORS,
+  QUICK_FILTERS,
+  FILTER_TABS,
+  PRIORITY_META,
+  MESSAGES,
+  CIRCUMFERENCE,
+  WEEK_DAYS,
+  HABIT_ICONS,
 } from "./constants.js";
 
 import {
-  $, $$, escapeHtml, toFa, formatPriorityLabel, subtaskStats,
-  renderSubtasksPreview, validateTaskForm, dueStatusClass,
-  formatDueLabel, todayStr, genId, toPersianDateFull,
-  getPersianDayOfWeek, toLocalDateStr, showToast
+  $,
+  $$,
+  escapeHtml,
+  toFa,
+  formatPriorityLabel,
+  subtaskStats,
+  renderSubtasksPreview,
+  validateTaskForm,
+  dueStatusClass,
+  formatDueLabel,
+  todayStr,
+  genId,
+  toPersianDateFull,
+  getPersianDayOfWeek,
+  toLocalDateStr,
+  showToast,
 } from "./utils.js";
 
 // ====================== DOM REFERENCES ======================
@@ -184,19 +208,21 @@ function renderCategories(state) {
   const items = [allCat, ...state.categories];
   const categoryCounts = selectors.getCategoryCounts(state);
 
-  DOM.categoryList.innerHTML = items.map(cat => {
-    const count = cat.id === null
-      ? state.tasks.filter(t => !t.completed).length
-      : (categoryCounts[cat.id] || 0);
+  DOM.categoryList.innerHTML = items
+    .map((cat) => {
+      const count =
+        cat.id === null
+          ? state.tasks.filter((t) => !t.completed).length
+          : categoryCounts[cat.id] || 0;
 
-    const actions = cat.id
-      ? `<span class="cat-actions">
+      const actions = cat.id
+        ? `<span class="cat-actions">
            <button class="cat-action-btn edit" data-edit-cat="${cat.id}">✏️</button>
            <button class="cat-action-btn delete" data-del-cat="${cat.id}">🗑️</button>
          </span>`
-      : "";
+        : "";
 
-    return `
+      return `
       <li>
         <div class="filter-item ${state.categoryFilter === cat.id ? "active" : ""}"
              data-cat-id="${cat.id ?? ""}">
@@ -208,32 +234,41 @@ function renderCategories(state) {
           ${actions}
         </div>
       </li>`;
-  }).join("");
+    })
+    .join("");
 }
 
 function renderQuickFilters(state) {
   const counts = selectors.getQuickFilterCounts(state);
-  DOM.quickFilters.innerHTML = QUICK_FILTERS.map(f => `
+  DOM.quickFilters.innerHTML = QUICK_FILTERS.map(
+    (f) => `
     <li>
       <div class="filter-item ${state.quickFilter === f.id ? "active" : ""}" data-quick-filter="${f.id}">
         <span class="filter-label">${escapeHtml(f.label)}</span>
         <span class="filter-count">${toFa(counts[f.id])}</span>
       </div>
     </li>
-  `).join("");
+  `
+  ).join("");
 }
 
 function renderFilterTabs(state) {
-  DOM.filterTabs.innerHTML = FILTER_TABS.map(f => `
+  DOM.filterTabs.innerHTML = FILTER_TABS.map(
+    (f) => `
     <button class="filter-tab ${state.filter === f.id ? "active" : ""}" data-filter-tab="${f.id}">
       ${escapeHtml(f.label)}
     </button>
-  `).join("");
+  `
+  ).join("");
 }
 
 function buildCategoryOptions(categories, emptyLabel = "بدون دسته") {
-  return `<option value="">${escapeHtml(emptyLabel)}</option>` +
-    categories.map(c => `<option value="${c.id}">${escapeHtml(c.icon)} ${escapeHtml(c.name)}</option>`).join("");
+  return (
+    `<option value="">${escapeHtml(emptyLabel)}</option>` +
+    categories
+      .map((c) => `<option value="${c.id}">${escapeHtml(c.icon)} ${escapeHtml(c.name)}</option>`)
+      .join("")
+  );
 }
 
 function renderCategoryOptions(state) {
@@ -252,10 +287,10 @@ function renderTasks(state) {
   // Section title
   let title = "همه تسک‌ها";
   if (state.categoryFilter) {
-    const cat = state.categories.find(c => c.id === state.categoryFilter);
+    const cat = state.categories.find((c) => c.id === state.categoryFilter);
     title = cat ? `${cat.icon} ${cat.name}` : title;
   } else if (state.quickFilter !== "all") {
-    const qf = QUICK_FILTERS.find(f => f.id === state.quickFilter);
+    const qf = QUICK_FILTERS.find((f) => f.id === state.quickFilter);
     title = qf ? qf.label : title;
   } else if (state.filter === "completed") title = "✅ انجام شده";
   else if (state.filter === "active") title = "⏳ در انتظار";
@@ -279,14 +314,15 @@ function renderTasks(state) {
 
   emptyState.hidden = true;
 
-  const catMap = new Map(state.categories.map(c => [c.id, c]));
+  const catMap = new Map(state.categories.map((c) => [c.id, c]));
 
-  taskList.innerHTML = tasks.map(task => {
-    const cat = catMap.get(task.categoryId);
-    const subs = subtaskStats(task);
-    const isCompleted = task.completed;
+  taskList.innerHTML = tasks
+    .map((task) => {
+      const cat = catMap.get(task.categoryId);
+      const subs = subtaskStats(task);
+      const isCompleted = task.completed;
 
-    return `
+      return `
       <li class="task-item ${isCompleted ? "completed-task" : ""}" 
           data-priority="${task.priority || "medium"}" 
           draggable="true" data-task-id="${task.id}">
@@ -306,15 +342,22 @@ function renderTasks(state) {
             <span class="priority-badge ${task.priority || "medium"}">
               ${formatPriorityLabel(task.priority, PRIORITY_META)}
             </span>
-            ${task.repeat && task.repeat !== "none" ? 
-              `<span class="repeat-badge">🔄 ${task.repeat === "daily" ? "روزانه" : "هفتگی"}</span>` : ""}
+            ${
+              task.repeat && task.repeat !== "none"
+                ? `<span class="repeat-badge">🔄 ${task.repeat === "daily" ? "روزانه" : "هفتگی"}</span>`
+                : ""
+            }
           </div>
 
           <div class="task-subtitle">
-            ${cat ? `<span class="tag">
+            ${
+              cat
+                ? `<span class="tag">
               <span class="dot" style="background:${cat.color}"></span>
               ${escapeHtml(cat.icon)} ${escapeHtml(cat.name)}
-            </span>` : ""}
+            </span>`
+                : ""
+            }
             ${task.dueDate ? `<span class="due-date ${dueStatusClass(task)}">${escapeHtml(formatDueLabel(task))}</span>` : ""}
             ${subs.total > 0 ? `<span class="tag">📋 ${toFa(subs.total)} زیرتسک</span>` : ""}
           </div>
@@ -328,7 +371,8 @@ function renderTasks(state) {
           <button class="task-action-btn delete" data-del-task="${task.id}">🗑️</button>
         </div>
       </li>`;
-  }).join("");
+    })
+    .join("");
 }
 
 function renderStats(state) {
@@ -343,8 +387,12 @@ function renderStats(state) {
   const offset = CIRCUMFERENCE - (stats.percent / 100) * CIRCUMFERENCE;
   if (DOM.progressRing) {
     DOM.progressRing.style.strokeDashoffset = offset;
-    DOM.progressRing.style.stroke = stats.percent === 100 ? "var(--neon-green)" :
-      stats.percent > 50 ? "var(--neon-cyan)" : "var(--neon-purple)";
+    DOM.progressRing.style.stroke =
+      stats.percent === 100
+        ? "var(--neon-green)"
+        : stats.percent > 50
+          ? "var(--neon-cyan)"
+          : "var(--neon-purple)";
   }
 
   if (DOM.bottomProgressText) DOM.bottomProgressText.textContent = `${toFa(stats.percent)}٪`;
@@ -373,30 +421,49 @@ function renderHabitCategoryFilter(state) {
 
 function renderHabitIconPicker() {
   if (!DOM.habitIconPicker) return;
-  DOM.habitIconPicker.innerHTML = HABIT_ICONS.map(icon => `
+  DOM.habitIconPicker.innerHTML = HABIT_ICONS.map(
+    (icon) => `
     <button type="button" class="icon-option ${DOM.habitIcon.value === icon ? "active" : ""}" 
             data-icon="${icon}">${icon}</button>
-  `).join("");
+  `
+  ).join("");
 }
 
 function renderHabitColorPicker() {
   if (!DOM.habitColorPicker) return;
-  const colors = ["#a855f7", "#22d3ee", "#ec4899", "#34d399", "#fbbf24", "#f87171", "#8b5cf6", "#f472b6", "#6366f1", "#14b8a6"];
-  DOM.habitColorPicker.innerHTML = colors.map(color => `
+  const colors = [
+    "#a855f7",
+    "#22d3ee",
+    "#ec4899",
+    "#34d399",
+    "#fbbf24",
+    "#f87171",
+    "#8b5cf6",
+    "#f472b6",
+    "#6366f1",
+    "#14b8a6",
+  ];
+  DOM.habitColorPicker.innerHTML = colors
+    .map(
+      (color) => `
     <button type="button" class="color-option ${DOM.habitColor.value === color ? "active" : ""}" 
             data-color="${color}" style="background:${color}"></button>
-  `).join("");
+  `
+    )
+    .join("");
 }
 
-function renderWeekDaysPicker(selected = [0,1,2,3,4,5,6]) {
+function renderWeekDaysPicker(selected = [0, 1, 2, 3, 4, 5, 6]) {
   if (!DOM.weekDaysPicker) return;
-  DOM.weekDaysPicker.innerHTML = WEEK_DAYS.map(day => `
+  DOM.weekDaysPicker.innerHTML = WEEK_DAYS.map(
+    (day) => `
     <button type="button" class="week-day-btn ${selected.includes(day.value) ? "active" : ""}" 
             data-day="${day.value}">
       <span class="week-day-short">${day.short}</span>
       <span class="week-day-name">${day.name}</span>
     </button>
-  `).join("");
+  `
+  ).join("");
 }
 
 function renderHabits(state) {
@@ -413,7 +480,7 @@ function renderTodayHabits(state) {
   DOM.habitWeekCalendar.hidden = true;
 
   const habits = habitSelectors.getTodayHabits(state);
-  const completed = habits.filter(h => h.isCompleted).length;
+  const completed = habits.filter((h) => h.isCompleted).length;
 
   DOM.habitsStatsMini.textContent = `${toFa(completed)} از ${toFa(habits.length)} انجام شده`;
 
@@ -427,11 +494,12 @@ function renderTodayHabits(state) {
 
   DOM.habitEmptyState.hidden = true;
 
-  const catMap = new Map(state.categories.map(c => [c.id, c]));
+  const catMap = new Map(state.categories.map((c) => [c.id, c]));
 
-  DOM.habitList.innerHTML = habits.map(habit => {
-    const cat = catMap.get(habit.categoryId);
-    return `
+  DOM.habitList.innerHTML = habits
+    .map((habit) => {
+      const cat = catMap.get(habit.categoryId);
+      return `
       <li class="habit-item ${habit.isCompleted ? "completed" : ""}" data-habit-id="${habit.id}">
         <div class="habit-main">
           <button class="habit-checkbox ${habit.isCompleted ? "checked" : ""}" 
@@ -450,7 +518,7 @@ function renderTodayHabits(state) {
               ${cat ? `<span class="habit-tag"><span class="dot"></span>${escapeHtml(cat.icon)} ${escapeHtml(cat.name)}</span>` : ""}
               <span class="habit-rate">نرخ: ${toFa(habit.rate || 0)}٪</span>
               ${habit.targetCount > 1 ? `<span class="habit-target">هدف: ${toFa(habit.targetCount)}</span>` : ""}
-              ${habit.reminderTime ? `<span class="habit-reminder">⏰ ${habit.reminderTime.slice(0,5)}</span>` : ""}
+              ${habit.reminderTime ? `<span class="habit-reminder">⏰ ${habit.reminderTime.slice(0, 5)}</span>` : ""}
             </div>
             ${habit.notes ? `<div class="habit-notes">${escapeHtml(habit.notes)}</div>` : ""}
           </div>
@@ -463,17 +531,18 @@ function renderTodayHabits(state) {
           <button class="habit-action-btn delete" data-del-habit="${habit.id}">🗑️</button>
         </div>
       </li>`;
-  }).join("");
+    })
+    .join("");
 }
 
-function renderWeekHabits(state) {
+function renderWeekHabits() {
   DOM.habitsSectionTitle.textContent = "نمای هفتگی";
   DOM.habitWeekCalendar.hidden = false;
   DOM.habitList.parentElement.style.display = "none";
   // TODO: Full week view can be expanded here
 }
 
-function renderMonthHabits(state) {
+function renderMonthHabits() {
   DOM.habitsSectionTitle.textContent = "نمای ماهانه";
   DOM.habitWeekCalendar.hidden = false;
   DOM.habitList.parentElement.style.display = "none";
@@ -482,33 +551,40 @@ function renderMonthHabits(state) {
 function renderHabitStats(state) {
   const stats = habitSelectors.getHabitStats(state);
   let best = 0;
-  state.habits.forEach(h => {
+  state.habits.forEach((h) => {
     if (!h.archived && (h.bestStreak || 0) > best) best = h.bestStreak || 0;
   });
 
   DOM.habitTotalStat.textContent = toFa(stats.total);
   DOM.habitStreakStat.textContent = toFa(stats.avgStreak);
-  DOM.habitRateStat.textContent = stats.dueToday > 0 
-    ? `${toFa(Math.round((stats.completedToday / stats.dueToday) * 100))}%` : "۰٪";
+  DOM.habitRateStat.textContent =
+    stats.dueToday > 0
+      ? `${toFa(Math.round((stats.completedToday / stats.dueToday) * 100))}%`
+      : "۰٪";
   DOM.habitBestStreakStat.textContent = toFa(best);
 }
 
-function renderHabitWeekCalendar(state) {
+function renderHabitWeekCalendar() {
   // Simple week calendar (kept from original for stability)
   const today = new Date();
   const start = new Date(today);
   start.setDate(today.getDate() - getPersianDayOfWeek(today));
 
-  const html = `<div class="week-calendar-grid">` + 
-    Array.from({length: 7}).map((_, i) => {
-      const d = new Date(start); d.setDate(start.getDate() + i);
-      const ds = toLocalDateStr(d);
-      const isToday = ds === todayStr();
-      return `<div class="week-calendar-day ${isToday ? "today" : ""}" data-date="${ds}">
-        <span class="week-cal-day-name">${["ش","ی","د","س","چ","پ","ج"][i]}</span>
+  const html =
+    `<div class="week-calendar-grid">` +
+    Array.from({ length: 7 })
+      .map((_, i) => {
+        const d = new Date(start);
+        d.setDate(start.getDate() + i);
+        const ds = toLocalDateStr(d);
+        const isToday = ds === todayStr();
+        return `<div class="week-calendar-day ${isToday ? "today" : ""}" data-date="${ds}">
+        <span class="week-cal-day-name">${["ش", "ی", "د", "س", "چ", "پ", "ج"][i]}</span>
         <span class="week-cal-day-num">${toFa(d.getDate())}</span>
       </div>`;
-    }).join("") + `</div>`;
+      })
+      .join("") +
+    `</div>`;
   if (DOM.habitWeekCalendar) DOM.habitWeekCalendar.innerHTML = html;
 }
 
@@ -524,7 +600,7 @@ function openModal(taskId = null) {
   const state = store.getState();
 
   if (taskId) {
-    const task = state.tasks.find(t => t.id === taskId);
+    const task = state.tasks.find((t) => t.id === taskId);
     if (!task) return;
 
     DOM.modalTitle.textContent = "ویرایش تسک";
@@ -537,7 +613,7 @@ function openModal(taskId = null) {
     DOM.taskDueDate.value = task.dueDate || "";
     DOM.taskDueTime.value = task.dueTime || "";
     DOM.taskRepeat.value = task.repeat || "none";
-    modalSubtasks = (task.subtasks || []).map(s => ({ ...s }));
+    modalSubtasks = (task.subtasks || []).map((s) => ({ ...s }));
   } else {
     DOM.modalTitle.textContent = "تسک جدید";
     DOM.modalSubmit.textContent = "افزودن تسک";
@@ -559,7 +635,9 @@ function closeModal() {
 }
 
 function renderModalSubtasks() {
-  DOM.subtaskInputs.innerHTML = modalSubtasks.map((s, i) => `
+  DOM.subtaskInputs.innerHTML = modalSubtasks
+    .map(
+      (s, i) => `
     <div class="subtask-chip" data-index="${i}">
       <span style="${s.done ? "text-decoration:line-through;opacity:.6" : ""}">${escapeHtml(s.text)}</span>
       <span class="subtask-chip-actions">
@@ -567,7 +645,9 @@ function renderModalSubtasks() {
         <button type="button" class="subtask-remove-btn" data-sub-remove="${i}">✕</button>
       </span>
     </div>
-  `).join("");
+  `
+    )
+    .join("");
 }
 
 function addModalSubtask(text) {
@@ -581,7 +661,7 @@ function addModalSubtask(text) {
 
 function openHabitModal(habitId = null) {
   const state = store.getState();
-  let habit = habitId ? state.habits.find(h => h.id === habitId) : null;
+  let habit = habitId ? state.habits.find((h) => h.id === habitId) : null;
 
   DOM.habitForm.reset();
 
@@ -596,7 +676,7 @@ function openHabitModal(habitId = null) {
     DOM.habitCategory.value = habit.categoryId || "";
     DOM.habitTargetCount.value = habit.targetCount || 1;
     DOM.habitRepeatType.value = habit.repeatType || "daily";
-    DOM.habitRepeatDays.value = JSON.stringify(habit.repeatDays || [0,1,2,3,4,5,6]);
+    DOM.habitRepeatDays.value = JSON.stringify(habit.repeatDays || [0, 1, 2, 3, 4, 5, 6]);
     DOM.habitReminderTime.value = habit.reminderTime || "";
     renderWeekDaysPicker(habit.repeatDays || []);
   } else {
@@ -607,8 +687,8 @@ function openHabitModal(habitId = null) {
     DOM.habitColor.value = "#a855f7";
     DOM.habitTargetCount.value = 1;
     DOM.habitRepeatType.value = "daily";
-    DOM.habitRepeatDays.value = JSON.stringify([0,1,2,3,4,5,6]);
-    renderWeekDaysPicker([0,1,2,3,4,5,6]);
+    DOM.habitRepeatDays.value = JSON.stringify([0, 1, 2, 3, 4, 5, 6]);
+    renderWeekDaysPicker([0, 1, 2, 3, 4, 5, 6]);
   }
 
   renderHabitIconPicker();
@@ -625,10 +705,10 @@ function closeHabitModal() {
 }
 
 function updateRepeatPresets(type) {
-  DOM.repeatPresetBtns.forEach(btn => {
+  DOM.repeatPresetBtns.forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.repeatType === type);
   });
-  DOM.weekDaysPicker.style.display = (type === "custom") ? "grid" : "none";
+  DOM.weekDaysPicker.style.display = type === "custom" ? "grid" : "none";
 }
 
 // ====================== ACTIONS ======================
@@ -651,7 +731,7 @@ function handleUpdateTask(id, data) {
 
 function handleToggleTask(id) {
   const state = store.getState();
-  const task = state.tasks.find(t => t.id === id);
+  const task = state.tasks.find((t) => t.id === id);
   if (!task) return;
 
   const result = actions.toggleTask(state, id);
@@ -673,7 +753,7 @@ function handleDeleteTask(id) {
   lastDeleted = result.lastDeleted;
   persistState(store.getState());
   renderAll();
-  showToast(MESSAGES.taskDeleted, state.tasks.find(t => t.id === id)?.title);
+  showToast(MESSAGES.taskDeleted, state.tasks.find((t) => t.id === id)?.title);
 }
 
 function undoDelete() {
@@ -741,7 +821,7 @@ function init() {
   // Modal close
   DOM.modalClose.addEventListener("click", closeModal);
   DOM.modalCancel.addEventListener("click", closeModal);
-  DOM.taskModal.addEventListener("click", e => {
+  DOM.taskModal.addEventListener("click", (e) => {
     if (e.target === DOM.taskModal) closeModal();
   });
 
@@ -759,7 +839,7 @@ function init() {
   });
 
   DOM.btnImport.addEventListener("click", () => DOM.importFile.click());
-  DOM.importFile.addEventListener("change", e => {
+  DOM.importFile.addEventListener("change", (e) => {
     if (e.target.files[0]) {
       // importBackup function is in the original but simplified here for cleanliness
       const reader = new FileReader();
@@ -767,16 +847,18 @@ function init() {
         try {
           const data = JSON.parse(ev.target.result);
           if (confirm("آیا از بازیابی مطمئن هستید؟")) {
-            store.setState(actions.hydrate(store.getState(), {
-              tasks: data.tasks || [],
-              habits: data.habits || [],
-              categories: data.categories || [],
-              view: {}
-            }));
+            store.setState(
+              actions.hydrate(store.getState(), {
+                tasks: data.tasks || [],
+                habits: data.habits || [],
+                categories: data.categories || [],
+                view: {},
+              })
+            );
             renderAll();
             showToast(MESSAGES.backupRestored, "success");
           }
-        } catch (err) {
+        } catch {
           showToast(MESSAGES.importError, "error");
         }
       };
@@ -797,7 +879,7 @@ function init() {
 
   // Focus mode
   DOM.focusModeBtn.addEventListener("click", () => {
-    store.updateState(s => ({ focusMode: !s.focusMode }));
+    store.updateState((s) => ({ focusMode: !s.focusMode }));
   });
 
   // Delegation for most clicks
@@ -805,9 +887,12 @@ function init() {
     const t = e.target;
 
     // Task actions
-    if (t.closest("[data-toggle-task]")) return handleToggleTask(t.closest("[data-toggle-task]").dataset.toggleTask);
-    if (t.closest("[data-edit-task]")) return openModal(t.closest("[data-edit-task]").dataset.editTask);
-    if (t.closest("[data-del-task]")) return handleDeleteTask(t.closest("[data-del-task]").dataset.delTask);
+    if (t.closest("[data-toggle-task]"))
+      return handleToggleTask(t.closest("[data-toggle-task]").dataset.toggleTask);
+    if (t.closest("[data-edit-task]"))
+      return openModal(t.closest("[data-edit-task]").dataset.editTask);
+    if (t.closest("[data-del-task]"))
+      return handleDeleteTask(t.closest("[data-del-task]").dataset.delTask);
 
     // Subtasks in modal
     if (t.closest("[data-sub-done]")) {
@@ -833,7 +918,8 @@ function init() {
   // Keyboard
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      if (!DOM.taskModal.classList.contains("hidden") && DOM.taskModal.classList.contains("open")) closeModal();
+      if (!DOM.taskModal.classList.contains("hidden") && DOM.taskModal.classList.contains("open"))
+        closeModal();
       if (DOM.habitModal.classList.contains("open")) closeHabitModal();
     }
     if (e.key === "/" && document.activeElement.tagName === "BODY") {
@@ -856,12 +942,7 @@ function init() {
   });
 
   // Drag & Drop (basic)
-  let dragId = null;
-  DOM.taskList.addEventListener("dragstart", e => {
-    const item = e.target.closest("[data-task-id]");
-    if (item) dragId = item.dataset.taskId;
-  });
-  DOM.taskList.addEventListener("drop", e => {
+  DOM.taskList.addEventListener("drop", (e) => {
     // Simplified drag drop (full version was in original)
     e.preventDefault();
   });

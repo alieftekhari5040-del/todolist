@@ -20,6 +20,15 @@ Thumbs.db
 *.log
 *.tmp
 
+# Env / secrets (این پروژه فعلاً env ندارد، اما پیشگیری بهتر است)
+.env
+.env.*
+!.env.example
+
+# Coverage
+coverage/
+.nyc_output/
+
 # The original zip and extraction folder (we don't want to commit these)
 todo\ v3\ final.zip
 extracted/

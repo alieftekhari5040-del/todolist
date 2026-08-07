@@ -41,6 +41,7 @@ node server/server.js
 ## ✨ Key Features
 
 ### ✅ Advanced Task Management
+
 - Three priority levels with visual indicators
 - Due dates with time precision
 - Recurring tasks (daily & weekly)
@@ -52,6 +53,7 @@ node server/server.js
 - Smooth **Drag & Drop** support
 
 ### 🔥 Intelligent Habit Tracking
+
 - Accurate **streak** calculation
 - Completion rate analytics
 - Flexible scheduling (daily, weekdays, weekends, or custom days)
@@ -61,6 +63,7 @@ node server/server.js
 - Optional reminders
 
 ### 🎨 Premium UX
+
 - Stunning **neon dark theme** (luxury feel)
 - Native Persian RTL experience
 - Beautiful animated toasts
@@ -74,7 +77,7 @@ node server/server.js
 ## ⌨️ Keyboard Shortcuts
 
 | Shortcut | Action                     |
-|----------|----------------------------|
+| -------- | -------------------------- |
 | `N`      | Create new task            |
 | `/`      | Focus search bar           |
 | `Esc`    | Close any open modal       |
@@ -143,10 +146,13 @@ npm run format
 ```
 
 Includes:
+
 - Comprehensive unit tests (store, habits, utils, backup)
-- ESLint + Prettier
-- Husky pre-commit hooks
-- GitHub Actions CI (Node 18, 20, 22)
+- ESLint 10 + Prettier 3
+- GitHub Actions CI — lint, format, tests on Node 20/22/24 + server smoke test
+- Dependabot (weekly npm + GitHub Actions updates)
+
+> Node.js 20+ is required for the dev tooling only; the app itself is 100% browser-side.
 
 ---
 
@@ -163,12 +169,15 @@ Includes:
 ## 📸 Screenshots
 
 ### Tasks Dashboard
+
 ![Tasks Dashboard](assets/screenshots/tasks.png)
 
 ### Habits with Week & Month Calendars
+
 ![Habits + Calendars](assets/screenshots/habits.png)
 
 ### Focus Mode
+
 ![Focus Mode](assets/screenshots/focus.png)
 
 > Real screenshots from the polished v3.1.0 experience. Open the live demo to interact with the full neon interface.

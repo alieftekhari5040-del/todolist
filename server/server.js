@@ -4,11 +4,14 @@
    ============================================================ */
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
-import { extname, join, normalize } from "node:path";
+import { extname, join, normalize, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const SERVER_DIR = fileURLToPath(new URL(".", import.meta.url));
 const ROOT = join(SERVER_DIR, "..");
+// چک startsWith باید روی «ROOT + جداکننده مسیر» انجام شود؛ وگرنه پوشه‌ای هم‌نام‌پیشوند
+// (مثل todolist-evil در کنار ریشه) می‌تواند چک مسیر را دور بزند.
+const ROOT_PREFIX = ROOT.endsWith(sep) ? ROOT : ROOT + sep;
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -33,7 +36,7 @@ const server = createServer(async (req, res) => {
     if (p.endsWith("/")) p += "index.html";
 
     const filePath = normalize(join(ROOT, p));
-    if (!filePath.startsWith(ROOT)) {
+    if (filePath !== ROOT && !filePath.startsWith(ROOT_PREFIX)) {
       res.writeHead(403, { "Content-Type": "text/plain; charset=utf-8" });
       res.end("دسترسی غیرمجاز");
       return;
@@ -51,6 +54,7 @@ const server = createServer(async (req, res) => {
 });
 
 const PORT = Number(process.env.PORT || 8000);
+const HOST = process.env.HOST || "127.0.0.1";
 server.on("error", (err) => {
   if (err.code === "EADDRINUSE") {
     console.error(`❗ پورت ${PORT} اشغال است. با PORT=xxxx پورت دیگری بدهید.`);
@@ -60,6 +64,6 @@ server.on("error", (err) => {
   process.exit(1);
 });
 
-server.listen(PORT, "127.0.0.1", () => {
-  console.log(`🚀 نئوتسک آماده است:  http://127.0.0.1:${PORT}`);
+server.listen(PORT, HOST, () => {
+  console.log(`🚀 نئوتسک آماده است:  http://${HOST}:${PORT}`);
 });
